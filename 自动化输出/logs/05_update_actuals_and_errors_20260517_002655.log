@@ -1,0 +1,10 @@
+[2026-05-17 00:26:55] 数据库连接成功：test / dianli-yuce
+[2026-05-17 00:26:55] 数据库已就绪：test / dianli-yuce
+[2026-05-17 00:26:55] 跳过已执行迁移：001_create_model_registry.sql
+[2026-05-17 00:26:55] 跳过已执行迁移：002_create_prediction_tracking.sql
+[2026-05-17 00:26:55] 跳过已执行迁移：003_create_model_evaluation_runs.sql
+[2026-05-17 00:26:55] 跳过已执行迁移：004_create_monitoring_metrics.sql
+[2026-05-17 00:26:55] 跳过已执行迁移：005_create_model_ops_tables.sql
+[2026-05-17 00:26:55] 跳过已执行迁移：006_create_report_approval.sql
+[2026-05-17 00:26:55] 真实值回填完成：扫描 24 条，匹配 24 条，更新 24 条。
+[2026-05-17 00:26:55] 真实值回填结果：ActualsUpdateResult(scanned=24, matched=24, updated=24, skipped_reason='')

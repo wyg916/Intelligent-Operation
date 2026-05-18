@@ -1,0 +1,300 @@
+{
+  "generated_at": "2026-03-30 15:56:33",
+  "run_date": "2026-03-30",
+  "engine_version": "高峰尖刺增强版_电力市场电价预测与智能分析系统_v4_fix1.py",
+  "result_folder": "结果-3",
+  "forecast_mode": "正式前瞻版",
+  "forecast_result_file": "18_未来24小时预测结果_正式版.xlsx",
+  "model_summary": {
+    "final_model": "高峰增强融合模型",
+    "mae": 8.64576203465938,
+    "rmse": 15.72168415025151,
+    "mape_pct": 18.06383091663345,
+    "r2": 0.7423857479962898,
+    "best_rmse_model": "线性回归",
+    "best_rmse": 14.73272013873661
+  },
+  "peak_model_summary": {
+    "base_model": "线性回归",
+    "peak_model": "Peak_RandomForest",
+    "spike_classifier": "Spike_HGB_Classifier",
+    "alpha": 0.0,
+    "peak_floor": 0.0
+  },
+  "peak_special_summary": {
+    "model": "高峰增强融合模型",
+    "overall_rmse": 15.72168415025151,
+    "overall_mae": 8.64576203465938,
+    "peak_rmse": 22.07053499041014,
+    "peak_mae": 12.03147953284219,
+    "morning_peak_rmse": 30.62573623553394,
+    "morning_peak_mae": 16.3249736568541,
+    "spike_rmse": 40.26723829163701,
+    "spike_mae": 24.52298225269712
+  },
+  "forecast_summary": {
+    "forecast_mode": "正式前瞻版",
+    "forecast_start": "2026-03-27 00:00:00",
+    "forecast_end": "2026-03-27 23:00:00",
+    "next_24h_avg_price": 43.992398905288475,
+    "next_24h_max_price": 76.88953815671653,
+    "next_24h_max_hour": "19:00",
+    "next_24h_min_price": 25.27929038878233,
+    "next_24h_min_hour": "04:00",
+    "peak_valley_spread": 51.6102477679342,
+    "top3_predicted_hours": [
+      {
+        "hour": "19:00",
+        "predicted_price": 76.88953815671653
+      },
+      {
+        "hour": "20:00",
+        "predicted_price": 65.36702591055223
+      },
+      {
+        "hour": "18:00",
+        "predicted_price": 62.14532157665894
+      }
+    ],
+    "top3_risk_hours": [
+      {
+        "hour": "19:00",
+        "predicted_price": 76.88953815671653,
+        "spike_risk_probability": 0.3807903344096085
+      },
+      {
+        "hour": "20:00",
+        "predicted_price": 65.36702591055223,
+        "spike_risk_probability": 0.3333547798107144
+      },
+      {
+        "hour": "07:00",
+        "predicted_price": 59.97284376477614,
+        "spike_risk_probability": 0.1835703874924283
+      }
+    ],
+    "weather_sources": [
+      "历史滞后天气代理"
+    ],
+    "forecast_load_sources": [
+      "PJM固定日前版本预测"
+    ]
+  },
+  "comparison_summary": {
+    "vs_yesterday_avg_pct": 8.314399144250812,
+    "vs_lastweek_avg_pct": 9.810901435148054,
+    "morning_peak_change_pct": -2.605413270071284,
+    "evening_peak_change_pct": 1.637611501413315
+  },
+  "anomaly_summary": {
+    "anomaly_count": 8,
+    "anomaly_ratio_pct": 1.1126564673157162,
+    "main_risk_hours": [
+      "08:00",
+      "07:00",
+      "19:00",
+      "06:00"
+    ],
+    "top_anomalies": [
+      {
+        "datetime": "2026-03-18 08:00:00",
+        "actual": 140.727288,
+        "predicted": 330.6522891480486,
+        "absolute_error": 189.9250011480486,
+        "relative_error_pct": 134.9596114920147
+      },
+      {
+        "datetime": "2026-03-18 06:00:00",
+        "actual": 301.44,
+        "predicted": 172.1989631616218,
+        "absolute_error": 129.2410368383782,
+        "relative_error_pct": 42.87454778343226
+      },
+      {
+        "datetime": "2026-03-18 07:00:00",
+        "actual": 447.575124,
+        "predicted": 324.4850332019564,
+        "absolute_error": 123.0900907980436,
+        "relative_error_pct": 27.50154872281141
+      },
+      {
+        "datetime": "2026-03-17 07:00:00",
+        "actual": 234.136039,
+        "predicted": 141.9446301994244,
+        "absolute_error": 92.1914088005756,
+        "relative_error_pct": 39.37514668580158
+      },
+      {
+        "datetime": "2026-03-17 19:00:00",
+        "actual": 233.677539,
+        "predicted": 147.719870719623,
+        "absolute_error": 85.95766828037696,
+        "relative_error_pct": 36.7847370561263
+      },
+      {
+        "datetime": "2026-03-24 08:00:00",
+        "actual": 55.863306,
+        "predicted": 129.4076895940063,
+        "absolute_error": 73.54438359400635,
+        "relative_error_pct": 131.6506108571633
+      },
+      {
+        "datetime": "2026-03-17 08:00:00",
+        "actual": 111.454135,
+        "predicted": 178.9543175143128,
+        "absolute_error": 67.50018251431284,
+        "relative_error_pct": 60.56319266603508
+      },
+      {
+        "datetime": "2026-03-23 19:00:00",
+        "actual": 145.55471,
+        "predicted": 85.98919487345188,
+        "absolute_error": 59.56551512654812,
+        "relative_error_pct": 40.92311071661516
+      }
+    ]
+  },
+  "hourly_error_summary": {
+    "best_hours_by_mae": [
+      {
+        "hour": 13,
+        "mae": 4.314815764999344
+      },
+      {
+        "hour": 15,
+        "mae": 4.514169648570303
+      },
+      {
+        "hour": 12,
+        "mae": 4.652339561607131
+      }
+    ],
+    "worst_hours_by_mae": [
+      {
+        "hour": 8,
+        "mae": 22.33890533137471,
+        "rmse": 42.19840888308241,
+        "anomaly_count": 3
+      },
+      {
+        "hour": 7,
+        "mae": 20.76171439137814,
+        "rmse": 32.86987732278305,
+        "anomaly_count": 2
+      },
+      {
+        "hour": 19,
+        "mae": 14.48022103761606,
+        "rmse": 22.84806583543742,
+        "anomaly_count": 2
+      },
+      {
+        "hour": 6,
+        "mae": 13.11492201231281,
+        "rmse": 27.31740264983029,
+        "anomaly_count": 1
+      },
+      {
+        "hour": 21,
+        "mae": 10.21511911609225,
+        "rmse": 12.91142720170509,
+        "anomaly_count": 0
+      }
+    ]
+  },
+  "backtest_summary": {
+    "fold_count": 6,
+    "avg_mae": 5.102002714483903,
+    "avg_rmse": 9.37645128320806,
+    "avg_mape_pct": 9.598100389483102,
+    "avg_r2": 0.8589436965526395,
+    "worst_fold": {
+      "fold": 5,
+      "rmse": 22.6867182291371,
+      "mape_pct": 12.7863169914368,
+      "test_start": "2026-03-13 00:00:00",
+      "test_end": "2026-03-19 23:00:00"
+    }
+  },
+  "feature_summary": {
+    "top_features": [
+      {
+        "feature": "forecast_vs_hist24_ratio",
+        "importance": 190.4901025414824
+      },
+      {
+        "feature": "month",
+        "importance": 111.2754570731045
+      },
+      {
+        "feature": "is_valley_hour",
+        "importance": 11.05699553513456
+      },
+      {
+        "feature": "da_price_ewm_mean_6",
+        "importance": 6.454399177888838
+      },
+      {
+        "feature": "price_hist_ratio_1h",
+        "importance": 6.318872353799038
+      },
+      {
+        "feature": "month_cos",
+        "importance": 6.157164993664285
+      },
+      {
+        "feature": "is_peak_hour",
+        "importance": 4.616186578822023
+      },
+      {
+        "feature": "hour_cos",
+        "importance": 4.476648120979832
+      },
+      {
+        "feature": "is_transition_hour",
+        "importance": 4.252107578135899
+      },
+      {
+        "feature": "doy_sin",
+        "importance": 3.982572515210698
+      }
+    ]
+  },
+  "business_summary": {
+    "样本总量": 17488,
+    "起始时间": "2024-03-28 00:00:00",
+    "结束时间": "2026-03-26 23:00:00",
+    "平均日前电价": 57.8904,
+    "日前电价最大值": 1877.3551,
+    "日前电价最小值": 9.8875,
+    "平均实际负荷": 15015.8614,
+    "最大实际负荷": 25168.384,
+    "平均预测负荷": 15144.2979,
+    "平均温度": 15.2612,
+    "测试集主模型": "高峰增强融合模型",
+    "测试集MAE": 8.645762,
+    "测试集RMSE": 15.721684,
+    "测试集MAPE(%)": 18.063831,
+    "测试集R2": 0.742386,
+    "高峰专项基础模型": "线性回归",
+    "高峰专项模型": "Peak_RandomForest",
+    "尖峰风险分类器": "Spike_HGB_Classifier",
+    "最佳融合alpha": 0,
+    "最佳peak_floor": 0,
+    "异常点数量": 8,
+    "测试集异常点占比(%)": 1.112656,
+    "未来24小时预测口径": "正式前瞻版",
+    "未来24小时预测开始": "2026-03-27 00:00:00",
+    "未来24小时预测结束": "2026-03-27 23:00:00",
+    "未来24小时天气来源": "历史滞后天气代理"
+  },
+  "hardware_recommendation": {
+    "recommended_default_model": "qwen3:4b",
+    "optional_upgrade_model": "qwen3:8b",
+    "not_recommended_default_models": [
+      "qwen3:14b",
+      "qwen3:30b"
+    ],
+    "reason": "6GB 显存和 16GB 内存更适合 qwen3:4b 常驻；8b 仅建议在你接受更慢推理速度时升级。"
+  }
+}

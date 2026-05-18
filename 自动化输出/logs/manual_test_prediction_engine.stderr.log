@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "E:\智能运营分析项目\高峰尖刺增强版_电力市场电价预测与智能分析系统_v4_fix1.py", line 1649, in <module>
+    future_result, future_feature_snapshot = generate_formal_forward_forecast(df, feature_cols, artifacts, model_df)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\智能运营分析项目\高峰尖刺增强版_电力市场电价预测与智能分析系统_v4_fix1.py", line 640, in generate_formal_forward_forecast
+    future_base_df = build_formal_forward_base_frame(history_df, anchor_dt, FORMAL_FORECAST_HOURS)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\智能运营分析项目\高峰尖刺增强版_电力市场电价预测与智能分析系统_v4_fix1.py", line 604, in build_formal_forward_base_frame
+    future_df = load_forward_forecast_loads(history_df, anchor_dt, horizon_hours)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\智能运营分析项目\高峰尖刺增强版_电力市场电价预测与智能分析系统_v4_fix1.py", line 592, in load_forward_forecast_loads
+    future_load["forecast_load"] = pd.to_numeric(future_load["forecast_load"], errors="coerce").fillna(forecast_proxy.values)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\generic.py", line 7366, in fillna
+    raise TypeError(
+TypeError: "value" parameter must be a scalar, dict or Series, but you passed a "ndarray"

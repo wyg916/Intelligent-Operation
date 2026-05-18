@@ -1,0 +1,52 @@
+[2026-03-30 18:20:09] 开始从数据库导出预测输入数据。
+[2026-03-30 18:20:10] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:20:26] 已从数据库导出预测输入文件：master_table.xlsx，记录数：17440
+[2026-03-30 18:20:31] 已从数据库导出预测输入文件：forecast_load_selected.xlsx，记录数：17512
+[2026-03-30 18:20:31] 开始执行预测引擎：高峰尖刺增强版_电力市场电价预测与智能分析系统_v4_fix1.py
+[2026-03-30 18:41:06] 预测引擎执行完成，耗时：00:20:35。
+[2026-03-30 18:41:06] 开始同步预测结果数据表到数据库。
+[2026-03-30 18:41:06] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:41:06] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:41:06] 已写入数据表：result_data_quality_check，记录数：34，写入方式：append
+[2026-03-30 18:41:06] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:41:07] 已写入数据表：result_numeric_describe，记录数：22，写入方式：append
+[2026-03-30 18:41:07] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:41:07] 已写入数据表：result_data_leakage_check，记录数：34，写入方式：append
+[2026-03-30 18:41:43] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:01] 已写入数据表：result_model_feature_table，记录数：17261，写入方式：append
+[2026-03-30 18:43:01] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:01] 已写入数据表：result_candidate_validation，记录数：5，写入方式：append
+[2026-03-30 18:43:01] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:01] 已写入数据表：result_peak_validation，记录数：3，写入方式：append
+[2026-03-30 18:43:01] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:01] 已写入数据表：result_spike_classifier_validation，记录数：3，写入方式：append
+[2026-03-30 18:43:01] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:01] 已写入数据表：result_blend_search，记录数：44，写入方式：append
+[2026-03-30 18:43:01] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:01] 已写入数据表：result_peak_enhancement_summary，记录数：5，写入方式：append
+[2026-03-30 18:43:01] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:02] 已写入数据表：result_model_evaluation，记录数：6，写入方式：append
+[2026-03-30 18:43:02] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:02] 已写入数据表：result_peak_spike_evaluation，记录数：3，写入方式：append
+[2026-03-30 18:43:02] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:02] 已写入数据表：result_test_predictions，记录数：719，写入方式：append
+[2026-03-30 18:43:02] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:02] 已写入数据表：result_feature_importance，记录数：150，写入方式：append
+[2026-03-30 18:43:03] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:03] 已写入数据表：result_anomaly_details，记录数：719，写入方式：append
+[2026-03-30 18:43:03] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:03] 已写入数据表：result_hourly_error_stats，记录数：24，写入方式：append
+[2026-03-30 18:43:03] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:03] 已写入数据表：result_backtest_metrics，记录数：6，写入方式：append
+[2026-03-30 18:43:03] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:04] 已写入数据表：result_backtest_predictions，记录数：1007，写入方式：append
+[2026-03-30 18:43:04] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:04] 已写入数据表：result_forward_24h_formal，记录数：24，写入方式：append
+[2026-03-30 18:43:04] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:04] 已写入数据表：result_forward_24h_demo，记录数：24，写入方式：append
+[2026-03-30 18:43:04] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:04] 已写入数据表：result_forward_24h_formal_features，记录数：24，写入方式：append
+[2026-03-30 18:43:04] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:04] 已写入数据表：result_business_summary，记录数：26，写入方式：append
+[2026-03-30 18:43:04] 数据库已就绪：test / dianli-yuce
+[2026-03-30 18:43:04] 已写入数据表：result_table_import_registry，记录数：21，写入方式：append

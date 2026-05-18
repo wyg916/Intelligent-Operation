@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "retry_count": 0,
+  "raw_response": "{\n  \"next_24h_trend\": \"...\"\n}\n",
+  "parse_error": "",
+  "schema_error": "",
+  "error": "",
+  "recorded_at": "2026-05-18 13:57:34"
+}

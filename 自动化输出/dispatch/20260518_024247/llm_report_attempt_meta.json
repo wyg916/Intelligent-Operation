@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "retry_count": 0,
+  "raw_response": "{\n  \"limitations\": \"当前模型在预测20:00、19:00和07:00等高风险时段时存在显著偏差，这些时段的预测价格波动较大，可能导致实际交易中出现价格异常波动。\",\n  \"next_24h_trend\": \"未来24小时内，电力价格将在19:00达到峰值75.87 USD/MWh，同时在04:00出现最低点23.94 USD/MWh，价格波动幅度达51.93 USD/MWh，需重点关注20:00、19:00和07:00等高风险时段的交易策略调整。\"\n}\n",
+  "parse_error": "",
+  "schema_error": "",
+  "error": "",
+  "recorded_at": "2026-05-18 02:42:46"
+}

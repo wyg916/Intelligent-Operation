@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-03-30 16:03:25",
+  "host": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.0rc2",
+    "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+    "memory_gb": 15.92,
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce GTX 1660 Ti",
+      "memory_total_mb": 6144,
+      "driver_version": "581.15"
+    },
+    "disk_free_gb": 41.19
+  },
+  "local_services": {
+    "ollama_installed": true,
+    "lmstudio_installed": false
+  },
+  "ollama_models": [
+    {
+      "name": "qwen3:4b",
+      "id": "359d7dd4bcda",
+      "size": "2.5",
+      "source": "ollama"
+    },
+    {
+      "name": "qwen2.5:0.5b",
+      "id": "a8b0c5157701",
+      "size": "397",
+      "source": "ollama"
+    }
+  ],
+  "huggingface_cached_models": [
+    {
+      "name": "Qwen/Qwen2-VL-2B-Instruct",
+      "path": "F:\\MediaPipe Pose_ChineseCLIP_Qwen2-VL\\models\\hf_cache\\models--Qwen--Qwen2-VL-2B-Instruct\\snapshots\\895c3a49bc3fa70a340399125c650a463535e71c",
+      "size_bytes": 4429592647,
+      "size_gb": 4.125,
+      "source": "huggingface_cache"
+    },
+    {
+      "name": "Qwen2-VL-2B-Instruct-AWQ",
+      "path": "F:\\MediaPipe Pose_ChineseCLIP_Qwen2-VL\\models\\hf_cache\\Qwen2-VL-2B-Instruct-AWQ",
+      "size_bytes": 2956657672,
+      "size_gb": 2.754,
+      "source": "huggingface_cache"
+    },
+    {
+      "name": "Salesforce/blip-image-captioning-large",
+      "path": "F:\\MediaPipe Pose_ChineseCLIP_Qwen2-VL\\hf_cache\\hub\\models--Salesforce--blip-image-captioning-large\\snapshots\\353689b859fcf0523410b1806dace5fb46ecdf41",
+      "size_bytes": 1879963278,
+      "size_gb": 1.751,
+      "source": "huggingface_cache"
+    },
+    {
+      "name": "Salesforce/blip-image-captioning-base",
+      "path": "F:\\MediaPipe Pose_ChineseCLIP_Qwen2-VL\\hf_cache\\hub\\models--Salesforce--blip-image-captioning-base\\snapshots\\82a37760796d32b1411fe092ab5d4e227313294b",
+      "size_bytes": 990769234,
+      "size_gb": 0.923,
+      "source": "huggingface_cache"
+    },
+    {
+      "name": "OFA-Sys/chinese-clip-vit-base-patch16",
+      "path": "F:\\MediaPipe Pose_ChineseCLIP_Qwen2-VL\\models\\hf_cache\\models--OFA-Sys--chinese-clip-vit-base-patch16\\snapshots\\36e679e65c2a2fead755ae21162091293ad37834",
+      "size_bytes": 753290873,
+      "size_gb": 0.702,
+      "source": "huggingface_cache"
+    },
+    {
+      "name": "openai/clip-vit-large-patch14",
+      "path": "F:\\MediaPipe Pose_ChineseCLIP_Qwen2-VL\\hf_cache\\hub\\models--openai--clip-vit-large-patch14\\snapshots\\32bd64288804d66eefd0ccbe215aa642df71cc41",
+      "size_bytes": 3715578,
+      "size_gb": 0.003,
+      "source": "huggingface_cache"
+    },
+    {
+      "name": "BAAI/bge-small-zh-v1.5",
+      "path": "C:\\Users\\Administrator\\.cache\\huggingface\\hub\\models--BAAI--bge-small-zh-v1.5\\snapshots\\7999e1d3359715c523056ef9478215996d62a620",
+      "size_bytes": 0,
+      "size_gb": 0.0,
+      "source": "huggingface_cache"
+    },
+    {
+      "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "path": "C:\\Users\\Administrator\\.cache\\huggingface\\hub\\models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2\\snapshots\\86741b4e3f5cb7765a600d3a3d55a0f6a6cb443d",
+      "size_bytes": 0,
+      "size_gb": 0.0,
+      "source": "huggingface_cache"
+    },
+    {
+      "name": "Systran/faster-whisper-small",
+      "path": "C:\\Users\\Administrator\\.cache\\huggingface\\hub\\models--Systran--faster-whisper-small\\snapshots\\536b0662742c02347bc0e980a01041f333bce120",
+      "size_bytes": 0,
+      "size_gb": 0.0,
+      "source": "huggingface_cache"
+    },
+    {
+      "name": "Systran/faster-whisper-tiny",
+      "path": "C:\\Users\\Administrator\\.cache\\huggingface\\hub\\models--Systran--faster-whisper-tiny\\snapshots\\d90ca5fe260221311c53c58e660288d3deb8d356",
+      "size_bytes": 0,
+      "size_gb": 0.0,
+      "source": "huggingface_cache"
+    }
+  ],
+  "recommendation": {
+    "recommended_default_model": "qwen3:4b",
+    "optional_upgrade_model": "qwen3:8b",
+    "not_recommended_default_models": [
+      "qwen3:14b",
+      "qwen3:30b"
+    ],
+    "reason": "6GB 显存和 16GB 内存更适合 qwen3:4b 常驻；8b 仅建议在你接受更慢推理速度时升级。"
+  }
+}

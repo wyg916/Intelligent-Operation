@@ -1,0 +1,11 @@
+[2026-05-18 13:56:40] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:56:40] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:56:40] 已写入数据表：ai_input_summary_runs，记录数：1，写入方式：append
+[2026-05-18 13:56:40] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:56:40] 已创建或更新视图：vw_latest_ai_report
+[2026-05-18 13:56:40] 已创建或更新视图：vw_latest_ai_input_summary
+[2026-05-18 13:56:40] 已创建或更新视图：vw_latest_forward_24h_formal
+[2026-05-18 13:56:40] 已创建或更新视图：vw_latest_pipeline_events
+[2026-05-18 13:56:40] 已创建或更新视图：vw_run_catalog
+[2026-05-18 13:56:40] 已创建或更新视图：vw_latest_run_overview
+[2026-05-18 13:56:40] 已生成 AI 输入摘要：E:\智能运营分析项目\自动化输出\current\ai_input_summary.json，耗时：00:00:09

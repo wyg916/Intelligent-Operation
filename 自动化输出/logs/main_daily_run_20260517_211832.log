@@ -1,0 +1,111 @@
+[2026-05-17 21:18:32] 总控日志：E:\智能运营分析项目\自动化输出\logs\main_daily_run_20260517_211832.log
+[2026-05-17 21:18:32] 本次运行 ID：20260517_211832
+[2026-05-17 21:18:32] 本次运行模式：refresh_data
+[2026-05-17 21:18:32] 数据库连接成功：test / dianli-yuce
+[2026-05-17 21:18:32] 开始执行：00_local_model_inventory.py
+[2026-05-17 21:18:34] 执行完成：00_local_model_inventory.py，耗时：00:00:02
+[2026-05-17 21:18:34] 开始执行：fetch_power_market_data.py
+[2026-05-17 21:18:34] 通过 data_service 调用数据刷新流程。
+[2026-05-17 21:18:35] WARNING: 未配置 PJM_SUBSCRIPTION_KEY，跳过 PJM 外部数据刷新，复用本地/数据库现有数据继续流程。
+[2026-05-17 21:18:35] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:18:37] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:18:41] 已写入数据表：raw_da_price，记录数：17518，写入方式：replace
+[2026-05-17 21:18:44] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:18:48] 已写入数据表：raw_rt_price，记录数：17446，写入方式：replace
+[2026-05-17 21:18:50] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:18:54] 已写入数据表：raw_actual_load，记录数：17446，写入方式：replace
+[2026-05-17 21:19:06] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:19:24] 已写入数据表：raw_forecast_load_history，记录数：131253，写入方式：replace
+[2026-05-17 21:19:26] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:19:29] 已写入数据表：raw_forecast_load_selected，记录数：17560，写入方式：replace
+[2026-05-17 21:19:31] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:19:34] 已写入数据表：raw_weather，记录数：17520，写入方式：replace
+[2026-05-17 21:19:42] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:19:55] 已写入数据表：model_master_table，记录数：17440，写入方式：replace
+[2026-05-17 21:19:55] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:19:55] 已写入数据表：meta_data_dictionary_fields，记录数：22，写入方式：replace
+[2026-05-17 21:19:55] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:19:55] 已写入数据表：meta_data_dictionary_coverage，记录数：7，写入方式：replace
+[2026-05-17 21:19:55] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:19:55] 已写入数据表：meta_data_dictionary_sources，记录数：5，写入方式：replace
+[2026-05-17 21:19:56] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:19:56] 已为数据表添加自增主键：meta_data_dictionary_coverage.id
+[2026-05-17 21:19:56] 已为数据表添加自增主键：meta_data_dictionary_fields.id
+[2026-05-17 21:19:56] 已为数据表添加自增主键：meta_data_dictionary_sources.id
+[2026-05-17 21:19:56] 已为数据表添加主键：model_master_table -> (datetime, node_id)
+[2026-05-17 21:19:56] 已为数据表添加索引：model_master_table.idx_datetime
+[2026-05-17 21:19:57] 已为数据表添加索引：model_master_table.idx_node_id_datetime
+[2026-05-17 21:19:57] 已为数据表添加索引：model_master_table.idx_load_area_datetime
+[2026-05-17 21:19:57] 已为数据表添加索引：model_master_table.idx_forecast_area_datetime
+[2026-05-17 21:19:57] 已为数据表添加索引：model_master_table.idx_forecast_eval_datetime
+[2026-05-17 21:19:57] 已为数据表添加主键：raw_actual_load -> (datetime)
+[2026-05-17 21:19:57] 已为数据表添加索引：raw_actual_load.idx_datetime
+[2026-05-17 21:19:57] 已为数据表添加索引：raw_actual_load.idx_load_area_datetime
+[2026-05-17 21:19:58] 已为数据表添加主键：raw_da_price -> (datetime, node_id)
+[2026-05-17 21:19:58] 已为数据表添加索引：raw_da_price.idx_datetime
+[2026-05-17 21:19:58] 已为数据表添加索引：raw_da_price.idx_node_id_datetime
+[2026-05-17 21:19:59] 已为数据表添加主键：raw_forecast_load_history -> (forecast_evaluated_at, datetime)
+[2026-05-17 21:19:59] 已为数据表添加索引：raw_forecast_load_history.idx_datetime
+[2026-05-17 21:20:00] 已为数据表添加索引：raw_forecast_load_history.idx_forecast_area_datetime
+[2026-05-17 21:20:00] 已为数据表添加索引：raw_forecast_load_history.idx_forecast_eval_datetime
+[2026-05-17 21:20:00] 已为数据表添加主键：raw_forecast_load_selected -> (datetime)
+[2026-05-17 21:20:00] 已为数据表添加索引：raw_forecast_load_selected.idx_datetime
+[2026-05-17 21:20:00] 已为数据表添加索引：raw_forecast_load_selected.idx_forecast_area_datetime
+[2026-05-17 21:20:00] 已为数据表添加索引：raw_forecast_load_selected.idx_forecast_eval_datetime
+[2026-05-17 21:20:01] 已为数据表添加主键：raw_rt_price -> (datetime, node_id)
+[2026-05-17 21:20:01] 已为数据表添加索引：raw_rt_price.idx_datetime
+[2026-05-17 21:20:01] 已为数据表添加索引：raw_rt_price.idx_node_id_datetime
+[2026-05-17 21:20:01] 已为数据表添加主键：raw_weather -> (datetime)
+[2026-05-17 21:20:01] 已为数据表添加索引：raw_weather.idx_datetime
+[2026-05-17 21:20:01] 已为数据表添加索引：raw_weather.idx_weather_point_datetime
+[2026-05-17 21:20:01] 已创建或更新视图：vw_latest_ai_report
+[2026-05-17 21:20:01] 已创建或更新视图：vw_latest_ai_input_summary
+[2026-05-17 21:20:01] 已创建或更新视图：vw_latest_forward_24h_formal
+[2026-05-17 21:20:01] 已创建或更新视图：vw_latest_pipeline_events
+[2026-05-17 21:20:01] 已创建或更新视图：vw_run_catalog
+[2026-05-17 21:20:01] 已创建或更新视图：vw_latest_run_overview
+[2026-05-17 21:20:01] 执行完成：fetch_power_market_data.py，耗时：00:01:27
+[2026-05-17 21:20:01] 开始执行：01_run_prediction.py
+[2026-05-17 21:20:02] 通过 prediction_service 导出预测输入数据。
+[2026-05-17 21:20:02] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:20:16] 已从数据库导出预测输入文件：master_table.xlsx，记录数：17440
+[2026-05-17 21:20:20] 已从数据库导出预测输入文件：forecast_load_selected.xlsx，记录数：17560
+[2026-05-17 21:20:21] 通过 prediction_engine.pipeline 执行预测引擎：高峰尖刺增强版_电力市场电价预测与智能分析系统_v4_fix1.py
+[2026-05-17 21:55:12] 预测引擎执行完成，耗时：00:34:52。
+[2026-05-17 21:55:12] 同步预测结果数据表到数据库。
+[2026-05-17 21:55:12] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:55:12] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:55:13] 已写入数据表：result_data_quality_check，记录数：34，写入方式：append
+[2026-05-17 21:55:13] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:55:13] 已写入数据表：result_numeric_describe，记录数：22，写入方式：append
+[2026-05-17 21:55:13] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:55:13] 已写入数据表：result_data_leakage_check，记录数：34，写入方式：append
+[2026-05-17 21:55:44] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:56:58] 已写入数据表：result_model_feature_table，记录数：17261，写入方式：append
+[2026-05-17 21:56:58] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:56:58] 已写入数据表：result_candidate_validation，记录数：5，写入方式：append
+[2026-05-17 21:56:58] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:56:58] 已写入数据表：result_peak_validation，记录数：3，写入方式：append
+[2026-05-17 21:56:58] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:56:58] 已写入数据表：result_spike_classifier_validation，记录数：3，写入方式：append
+[2026-05-17 21:56:58] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:56:58] 已写入数据表：result_blend_search，记录数：44，写入方式：append
+[2026-05-17 21:56:58] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:56:58] 已写入数据表：result_peak_enhancement_summary，记录数：5，写入方式：append
+[2026-05-17 21:56:58] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:56:58] 已写入数据表：result_model_evaluation，记录数：6，写入方式：append
+[2026-05-17 21:56:58] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:56:58] 已写入数据表：result_peak_spike_evaluation，记录数：3，写入方式：append
+[2026-05-17 21:56:58] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:56:59] 已写入数据表：result_test_predictions，记录数：719，写入方式：append
+[2026-05-17 21:56:59] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:56:59] 已写入数据表：result_feature_importance，记录数：150，写入方式：append
+[2026-05-17 21:56:59] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:57:00] 已写入数据表：result_anomaly_details，记录数：719，写入方式：append
+[2026-05-17 21:57:00] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:57:00] 已写入数据表：result_hourly_error_stats，记录数：24，写入方式：append
+[2026-05-17 21:57:00] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:57:00] 已写入数据表：result_backtest_metrics，记录数：6，写入方式：append
+[2026-05-17 21:57:00] 数据库已就绪：test / dianli-yuce
+[2026-05-17 21:57:01] 已写入数据表：result_backtest_predictions，记录数：1007，写入方式：append
+[2026-05-17 21:57:01] 数据库已就绪：test / dianli-yuce

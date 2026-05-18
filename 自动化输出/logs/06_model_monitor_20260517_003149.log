@@ -1,0 +1,17 @@
+[2026-05-17 00:31:50] 数据库连接成功：test / dianli-yuce
+[2026-05-17 00:31:50] 数据库已就绪：test / dianli-yuce
+[2026-05-17 00:31:50] 跳过已执行迁移：001_create_model_registry.sql
+[2026-05-17 00:31:50] 跳过已执行迁移：002_create_prediction_tracking.sql
+[2026-05-17 00:31:50] 跳过已执行迁移：003_create_model_evaluation_runs.sql
+[2026-05-17 00:31:50] 跳过已执行迁移：004_create_monitoring_metrics.sql
+[2026-05-17 00:31:50] 跳过已执行迁移：005_create_model_ops_tables.sql
+[2026-05-17 00:31:50] 跳过已执行迁移：006_create_report_approval.sql
+[2026-05-17 00:31:50] 数据库已就绪：test / dianli-yuce
+[2026-05-17 00:31:50] 跳过已执行迁移：001_create_model_registry.sql
+[2026-05-17 00:31:50] 跳过已执行迁移：002_create_prediction_tracking.sql
+[2026-05-17 00:31:50] 跳过已执行迁移：003_create_model_evaluation_runs.sql
+[2026-05-17 00:31:50] 跳过已执行迁移：004_create_monitoring_metrics.sql
+[2026-05-17 00:31:50] 跳过已执行迁移：005_create_model_ops_tables.sql
+[2026-05-17 00:31:50] 跳过已执行迁移：006_create_report_approval.sql
+[2026-05-17 00:31:50] 模型健康状态：insufficient_data，近期已回填样本不足，暂不触发重训。
+[2026-05-17 00:31:50] 模型运维检查结果：{'actuals': {'scanned': 0, 'matched': 0, 'updated': 0, 'skipped_reason': 'no_pending_records'}, 'health': {'status': 'insufficient_data', 'reason': '近期已回填样本不足，暂不触发重训。', 'should_retrain': False, 'metrics': {'sample_count': 0.0, 'mae': 0.0, 'rmse': 0.0, 'mape': 0.0}}, 'retrain_job_id': None}

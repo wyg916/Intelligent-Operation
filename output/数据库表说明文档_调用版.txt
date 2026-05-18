@@ -1,0 +1,1248 @@
+数据库表说明文档
+生成时间：2026-03-30 20:36:44
+
+说明：
+1. 本文档基于当前 MySQL 数据库 dianli-yuce 的真实表结构自动生成。
+2. 查询时建议优先使用 run_id 追踪某一次完整运行。
+3. raw_ 和 model_ 开头的表是当前快照表；result_、ai_、dispatch_、pipeline_ 开头的表是历史记录表。
+
+====================================================================================================
+表名：ai_input_summary_runs
+类别：AI 报告与摘要表
+用途：存储每次运行生成的 AI 输入摘要，便于回看每次报告到底基于什么事实生成。
+当前记录数：5
+常用调用 SQL：
+SELECT * FROM `ai_input_summary_runs` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `ai_input_summary_runs` ORDER BY generated_at DESC LIMIT 10;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- generated_at | text | 可空=YES | 键=MUL | 该条摘要或报告记录生成时间。
+- summary_signature | text | 可空=YES | 键=MUL | 基于本次摘要内容计算的签名，用于区分报告是否对应同一批结果。
+- forecast_mode | text | 可空=YES | 键=- | 未来24小时预测口径，例如正式前瞻版或演示版。
+- forecast_start | text | 可空=YES | 键=- | 未来24小时预测起始时刻。
+- forecast_end | text | 可空=YES | 键=- | 未来24小时预测结束时刻。
+- next_24h_avg_price | double | 可空=YES | 键=- | 未来24小时预测均价。
+- next_24h_max_price | double | 可空=YES | 键=- | 未来24小时预测最高价。
+- next_24h_max_hour | text | 可空=YES | 键=- | 未来24小时预测最高价对应时段。
+- next_24h_min_price | double | 可空=YES | 键=- | 未来24小时预测最低价。
+- next_24h_min_hour | text | 可空=YES | 键=- | 未来24小时预测最低价对应时段。
+- peak_valley_spread | double | 可空=YES | 键=- | 预测最高价与最低价之间的峰谷价差。
+- final_model | text | 可空=YES | 键=- | 本次结果对应的最终模型名称。
+- rmse | double | 可空=YES | 键=- | 误差指标 RMSE。
+- mae | double | 可空=YES | 键=- | 误差指标 MAE。
+- anomaly_count | bigint | 可空=YES | 键=- | 异常点数量。
+- anomaly_ratio_pct | double | 可空=YES | 键=- | 异常点占比百分比。
+- summary_json | text | 可空=YES | 键=- | 完整 AI 输入摘要 JSON。
+- created_at | text | 可空=YES | 键=MUL | 字段《created_at》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：ai_report_runs
+类别：AI 报告与摘要表
+用途：存储每次生成的 AI 报告正文、结构化内容、生成方式和 Word 文件路径。
+当前记录数：8
+常用调用 SQL：
+SELECT * FROM `ai_report_runs` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `ai_report_runs` ORDER BY generated_at DESC LIMIT 10;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- generated_at | text | 可空=YES | 键=MUL | 该条摘要或报告记录生成时间。
+- summary_signature | text | 可空=YES | 键=MUL | 基于本次摘要内容计算的签名，用于区分报告是否对应同一批结果。
+- risk_level | text | 可空=YES | 键=MUL | 报告风险等级。
+- key_hours_json | text | 可空=YES | 键=- | 报告中提取的重点时段 JSON。
+- executive_summary | text | 可空=YES | 键=- | 执行摘要正文。
+- market_overview | text | 可空=YES | 键=- | 市场概览正文。
+- next_24h_trend | text | 可空=YES | 键=- | 未来24小时趋势正文。
+- peak_risk | text | 可空=YES | 键=- | 高峰风险正文。
+- operation_advice_json | text | 可空=YES | 键=- | 运营建议 JSON 数组。
+- management_summary | text | 可空=YES | 键=- | 管理层摘要正文。
+- alert_message | text | 可空=YES | 键=- | 告警摘要正文。
+- limitations | text | 可空=YES | 键=- | 局限说明正文。
+- generator_provider | text | 可空=YES | 键=- | 报告生成服务提供方。
+- generator_model | text | 可空=YES | 键=- | 报告生成模型名称。
+- generator_mode | text | 可空=YES | 键=- | 报告生成模式，例如 llm_dynamic、llm_hybrid_dynamic、fallback_dynamic。
+- word_report_path | text | 可空=YES | 键=- | Word 报告文件路径。
+- word_report_size_bytes | bigint | 可空=YES | 键=- | Word 报告文件大小。
+- full_report_text | text | 可空=YES | 键=- | 完整报告拼接文本，方便其它应用直接检索或调用。
+- report_json | text | 可空=YES | 键=- | 完整 AI 报告 JSON。
+
+====================================================================================================
+表名：dispatch_manifest_runs
+类别：归档派发表
+用途：存储每次归档派发的输出目录、归档清单和派发结果。
+当前记录数：4
+常用调用 SQL：
+SELECT * FROM `dispatch_manifest_runs` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- output_folder | text | 可空=YES | 键=- | 本次归档输出总目录。
+- manifest_json | text | 可空=YES | 键=- | 归档清单 JSON。
+- created_at | text | 可空=YES | 键=MUL | 字段《created_at》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：meta_data_dictionary_coverage
+类别：元数据说明表
+用途：存储各数据表时间覆盖范围、缺失量和记录数统计。
+当前记录数：7
+常用调用 SQL：
+SELECT * FROM `meta_data_dictionary_coverage` LIMIT 20;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- dataset | text | 可空=YES | 键=- | 字段《dataset》为系统生成或原始表保留字段。
+- rows | bigint | 可空=YES | 键=- | 字段《rows》为系统生成或原始表保留字段。
+- columns | bigint | 可空=YES | 键=- | 字段《columns》为系统生成或原始表保留字段。
+- start_datetime | datetime | 可空=YES | 键=- | 字段《start_datetime》为系统生成或原始表保留字段。
+- end_datetime | datetime | 可空=YES | 键=- | 字段《end_datetime》为系统生成或原始表保留字段。
+- duplicate_rows | bigint | 可空=YES | 键=- | 字段《duplicate_rows》为系统生成或原始表保留字段。
+- total_missing_cells | bigint | 可空=YES | 键=- | 字段《total_missing_cells》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：meta_data_dictionary_fields
+类别：元数据说明表
+用途：存储字段字典说明。
+当前记录数：22
+常用调用 SQL：
+SELECT * FROM `meta_data_dictionary_fields` LIMIT 20;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- dataset | text | 可空=YES | 键=- | 字段《dataset》为系统生成或原始表保留字段。
+- field_name | text | 可空=YES | 键=- | 字段《field_name》为系统生成或原始表保留字段。
+- meaning | text | 可空=YES | 键=- | 字段《meaning》为系统生成或原始表保留字段。
+- unit | text | 可空=YES | 键=- | 字段《unit》为系统生成或原始表保留字段。
+- source | text | 可空=YES | 键=- | 字段《source》为系统生成或原始表保留字段。
+- notes | text | 可空=YES | 键=- | 字段《notes》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：meta_data_dictionary_sources
+类别：元数据说明表
+用途：存储各数据源来源网址和取数口径。
+当前记录数：5
+常用调用 SQL：
+SELECT * FROM `meta_data_dictionary_sources` LIMIT 20;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- dataset | text | 可空=YES | 键=- | 字段《dataset》为系统生成或原始表保留字段。
+- source_url | text | 可空=YES | 键=- | 字段《source_url》为系统生成或原始表保留字段。
+- selected_region_or_node | text | 可空=YES | 键=- | 字段《selected_region_or_node》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：model_master_table
+类别：建模主表
+用途：存储当前预测引擎使用的建模主表快照，是后续建模和推理的直接输入。
+当前记录数：17440
+常用调用 SQL：
+SELECT * FROM `model_master_table` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- datetime | datetime | 可空=NO | 键=PRI | 小时级时间戳。
+- datetime_utc | datetime | 可空=YES | 键=- | UTC 时间戳。
+- region_id | text | 可空=YES | 键=- | 区域标识。
+- node_id | bigint | 可空=NO | 键=PRI | 节点 ID。
+- node_name | text | 可空=YES | 键=- | 节点名称。
+- da_price | double | 可空=YES | 键=- | 日前电价。
+- da_congestion_price | double | 可空=YES | 键=- | 字段《da_congestion_price》为系统生成或原始表保留字段。
+- da_marginal_loss_price | double | 可空=YES | 键=- | 字段《da_marginal_loss_price》为系统生成或原始表保留字段。
+- da_system_energy_price | double | 可空=YES | 键=- | 字段《da_system_energy_price》为系统生成或原始表保留字段。
+- rt_price | double | 可空=YES | 键=- | 实时电价。
+- rt_congestion_price | double | 可空=YES | 键=- | 字段《rt_congestion_price》为系统生成或原始表保留字段。
+- rt_marginal_loss_price | double | 可空=YES | 键=- | 字段《rt_marginal_loss_price》为系统生成或原始表保留字段。
+- rt_system_energy_price | double | 可空=YES | 键=- | 字段《rt_system_energy_price》为系统生成或原始表保留字段。
+- price_spread_rt_minus_da | double | 可空=YES | 键=- | 字段《price_spread_rt_minus_da》为系统生成或原始表保留字段。
+- actual_load | double | 可空=YES | 键=- | 实际负荷。
+- forecast_load | bigint | 可空=YES | 键=- | 预测负荷。
+- forecast_evaluated_at | datetime | 可空=YES | 键=MUL | 负荷预测发布时间。
+- forecast_evaluated_at_utc | datetime | 可空=YES | 键=- | 负荷预测 UTC 发布时间。
+- load_area | text | 可空=YES | 键=MUL | 负荷区域。
+- forecast_area | text | 可空=YES | 键=MUL | 预测区域。
+- mkt_region | text | 可空=YES | 键=- | 字段《mkt_region》为系统生成或原始表保留字段。
+- nerc_region | text | 可空=YES | 键=- | 字段《nerc_region》为系统生成或原始表保留字段。
+- temperature | double | 可空=YES | 键=- | 气温。
+- wind_speed | double | 可空=YES | 键=- | 风速。
+- precipitation | double | 可空=YES | 键=- | 降水。
+- hour | bigint | 可空=YES | 键=- | 字段《hour》为系统生成或原始表保留字段。
+- day_of_week | bigint | 可空=YES | 键=- | 字段《day_of_week》为系统生成或原始表保留字段。
+- month | bigint | 可空=YES | 键=- | 字段《month》为系统生成或原始表保留字段。
+- year | bigint | 可空=YES | 键=- | 字段《year》为系统生成或原始表保留字段。
+- season | text | 可空=YES | 键=- | 字段《season》为系统生成或原始表保留字段。
+- is_weekend | bigint | 可空=YES | 键=- | 字段《is_weekend》为系统生成或原始表保留字段。
+- is_holiday | bigint | 可空=YES | 键=- | 字段《is_holiday》为系统生成或原始表保留字段。
+- is_verified | bigint | 可空=YES | 键=- | 字段《is_verified》为系统生成或原始表保留字段。
+- weather_source | text | 可空=YES | 键=- | 天气来源标记。
+
+====================================================================================================
+表名：pipeline_run_events
+类别：流程事件表
+用途：存储整条自动化链路的步骤级事件日志，可用于追踪每次运行进度与失败位置。
+当前记录数：66
+常用调用 SQL：
+SELECT * FROM `pipeline_run_events` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `pipeline_run_events` WHERE run_id = '20260330_185124' ORDER BY event_time;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- stage_name | text | 可空=YES | 键=MUL | 流程步骤名称。
+- status | text | 可空=YES | 键=- | 步骤状态。
+- message | text | 可空=YES | 键=- | 步骤说明或错误信息。
+- event_time | text | 可空=YES | 键=MUL | 步骤事件时间。
+
+====================================================================================================
+表名：raw_actual_load
+类别：原始快照表
+用途：存储当前最新维护窗口内的实际负荷原始快照数据。
+当前记录数：17446
+常用调用 SQL：
+SELECT * FROM `raw_actual_load` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- datetime | datetime | 可空=NO | 键=PRI | 小时级时间戳。
+- datetime_utc | datetime | 可空=YES | 键=- | UTC 时间戳。
+- load_area | text | 可空=YES | 键=MUL | 负荷区域。
+- zone | text | 可空=YES | 键=- | 字段《zone》为系统生成或原始表保留字段。
+- mkt_region | text | 可空=YES | 键=- | 字段《mkt_region》为系统生成或原始表保留字段。
+- nerc_region | text | 可空=YES | 键=- | 字段《nerc_region》为系统生成或原始表保留字段。
+- actual_load | double | 可空=YES | 键=- | 实际负荷。
+- is_verified | tinyint(1) | 可空=YES | 键=- | 字段《is_verified》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：raw_da_price
+类别：原始快照表
+用途：存储当前最新维护窗口内的日前电价原始快照数据，用于主表构建和后续回溯。
+当前记录数：17518
+常用调用 SQL：
+SELECT * FROM `raw_da_price` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- datetime | datetime | 可空=NO | 键=PRI | 小时级时间戳。
+- datetime_utc | datetime | 可空=YES | 键=- | UTC 时间戳。
+- node_id | bigint | 可空=NO | 键=PRI | 节点 ID。
+- node_name | text | 可空=YES | 键=- | 节点名称。
+- da_price | double | 可空=YES | 键=- | 日前电价。
+- da_congestion_price | double | 可空=YES | 键=- | 字段《da_congestion_price》为系统生成或原始表保留字段。
+- da_marginal_loss_price | double | 可空=YES | 键=- | 字段《da_marginal_loss_price》为系统生成或原始表保留字段。
+- da_system_energy_price | double | 可空=YES | 键=- | 字段《da_system_energy_price》为系统生成或原始表保留字段。
+- type | text | 可空=YES | 键=- | 字段《type》为系统生成或原始表保留字段。
+- row_is_current | tinyint(1) | 可空=YES | 键=- | 字段《row_is_current》为系统生成或原始表保留字段。
+- version_nbr | bigint | 可空=YES | 键=- | 字段《version_nbr》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：raw_forecast_load_history
+类别：原始快照表
+用途：存储 PJM 历史负荷预测全量快照，用于筛选固定版本预测。
+当前记录数：131253
+常用调用 SQL：
+SELECT * FROM `raw_forecast_load_history` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- forecast_evaluated_at | datetime | 可空=NO | 键=PRI | 负荷预测发布时间。
+- forecast_evaluated_at_utc | datetime | 可空=YES | 键=- | 负荷预测 UTC 发布时间。
+- datetime | datetime | 可空=NO | 键=PRI | 小时级时间戳。
+- datetime_utc | datetime | 可空=YES | 键=- | UTC 时间戳。
+- forecast_area | text | 可空=YES | 键=MUL | 预测区域。
+- forecast_load | bigint | 可空=YES | 键=- | 预测负荷。
+
+====================================================================================================
+表名：raw_forecast_load_selected
+类别：原始快照表
+用途：存储供预测引擎直接使用的固定版本负荷预测表。
+当前记录数：17512
+常用调用 SQL：
+SELECT * FROM `raw_forecast_load_selected` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- datetime | datetime | 可空=NO | 键=PRI | 小时级时间戳。
+- datetime_utc | datetime | 可空=YES | 键=- | UTC 时间戳。
+- forecast_area | text | 可空=YES | 键=MUL | 预测区域。
+- forecast_load | bigint | 可空=YES | 键=- | 预测负荷。
+- forecast_evaluated_at | datetime | 可空=YES | 键=MUL | 负荷预测发布时间。
+- forecast_evaluated_at_utc | datetime | 可空=YES | 键=- | 负荷预测 UTC 发布时间。
+
+====================================================================================================
+表名：raw_rt_price
+类别：原始快照表
+用途：存储当前最新维护窗口内的实时电价原始快照数据，用于价差分析和增强特征。
+当前记录数：17446
+常用调用 SQL：
+SELECT * FROM `raw_rt_price` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- datetime | datetime | 可空=NO | 键=PRI | 小时级时间戳。
+- datetime_utc | datetime | 可空=YES | 键=- | UTC 时间戳。
+- node_id | bigint | 可空=NO | 键=PRI | 节点 ID。
+- node_name | text | 可空=YES | 键=- | 节点名称。
+- rt_price | double | 可空=YES | 键=- | 实时电价。
+- rt_congestion_price | double | 可空=YES | 键=- | 字段《rt_congestion_price》为系统生成或原始表保留字段。
+- rt_marginal_loss_price | double | 可空=YES | 键=- | 字段《rt_marginal_loss_price》为系统生成或原始表保留字段。
+- rt_system_energy_price | double | 可空=YES | 键=- | 字段《rt_system_energy_price》为系统生成或原始表保留字段。
+- type | text | 可空=YES | 键=- | 字段《type》为系统生成或原始表保留字段。
+- row_is_current | tinyint(1) | 可空=YES | 键=- | 字段《row_is_current》为系统生成或原始表保留字段。
+- version_nbr | bigint | 可空=YES | 键=- | 字段《version_nbr》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：raw_weather
+类别：原始快照表
+用途：存储天气原始小时级快照数据。
+当前记录数：17520
+常用调用 SQL：
+SELECT * FROM `raw_weather` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- datetime | datetime | 可空=NO | 键=PRI | 小时级时间戳。
+- temperature | double | 可空=YES | 键=- | 气温。
+- wind_speed | double | 可空=YES | 键=- | 风速。
+- precipitation | double | 可空=YES | 键=- | 降水。
+- latitude | double | 可空=YES | 键=- | 字段《latitude》为系统生成或原始表保留字段。
+- longitude | double | 可空=YES | 键=- | 字段《longitude》为系统生成或原始表保留字段。
+- weather_model | text | 可空=YES | 键=- | 天气模型来源。
+- weather_point_name | text | 可空=YES | 键=MUL | 天气代表点名称。
+
+====================================================================================================
+表名：result_anomaly_details
+类别：预测结果历史表
+用途：存储结果文件《14_异常波动明细.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：719
+常用调用 SQL：
+SELECT * FROM `result_anomaly_details` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `result_anomaly_details` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- datetime | datetime | 可空=YES | 键=MUL | 小时级时间戳。
+- 真实值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《真实值》，含义通常与列名一致。
+- 预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《预测值》，含义通常与列名一致。
+- 预测误差 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《预测误差》，含义通常与列名一致。
+- 绝对误差 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《绝对误差》，含义通常与列名一致。
+- 相对误差(%) | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《相对误差(%)》，含义通常与列名一致。
+- 是否异常 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《是否异常》，含义通常与列名一致。
+- 是否尖峰价 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《是否尖峰价》，含义通常与列名一致。
+- hour | bigint | 可空=YES | 键=- | 字段《hour》为系统生成或原始表保留字段。
+- 是否高峰时段 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《是否高峰时段》，含义通常与列名一致。
+- 是否晨峰 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《是否晨峰》，含义通常与列名一致。
+- 是否晚峰 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《是否晚峰》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_backtest_metrics
+类别：预测结果历史表
+用途：存储结果文件《16_滚动回测结果.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：6
+常用调用 SQL：
+SELECT * FROM `result_backtest_metrics` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- 模型 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《模型》，含义通常与列名一致。
+- MAE | double | 可空=YES | 键=- | 字段《MAE》为系统生成或原始表保留字段。
+- RMSE | double | 可空=YES | 键=- | 字段《RMSE》为系统生成或原始表保留字段。
+- MAPE(%) | double | 可空=YES | 键=- | 字段《MAPE(%)》为系统生成或原始表保留字段。
+- R2 | double | 可空=YES | 键=- | 字段《R2》为系统生成或原始表保留字段。
+- Fold | bigint | 可空=YES | 键=- | 字段《Fold》为系统生成或原始表保留字段。
+- 训练开始 | datetime | 可空=YES | 键=- | 该字段沿用结果表原始列名《训练开始》，含义通常与列名一致。
+- 训练结束 | datetime | 可空=YES | 键=- | 该字段沿用结果表原始列名《训练结束》，含义通常与列名一致。
+- 测试开始 | datetime | 可空=YES | 键=- | 该字段沿用结果表原始列名《测试开始》，含义通常与列名一致。
+- 测试结束 | datetime | 可空=YES | 键=- | 该字段沿用结果表原始列名《测试结束》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_backtest_predictions
+类别：预测结果历史表
+用途：存储结果文件《17_滚动回测预测明细.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：1007
+常用调用 SQL：
+SELECT * FROM `result_backtest_predictions` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `result_backtest_predictions` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- Fold | bigint | 可空=YES | 键=- | 字段《Fold》为系统生成或原始表保留字段。
+- datetime | datetime | 可空=YES | 键=MUL | 小时级时间戳。
+- 真实值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《真实值》，含义通常与列名一致。
+- 预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《预测值》，含义通常与列名一致。
+- 预测误差 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《预测误差》，含义通常与列名一致。
+- 绝对误差 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《绝对误差》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_blend_search
+类别：预测结果历史表
+用途：存储结果文件《08_融合参数搜索结果.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：44
+常用调用 SQL：
+SELECT * FROM `result_blend_search` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- alpha | double | 可空=YES | 键=- | 字段《alpha》为系统生成或原始表保留字段。
+- peak_floor | double | 可空=YES | 键=- | 字段《peak_floor》为系统生成或原始表保留字段。
+- RMSE | double | 可空=YES | 键=- | 字段《RMSE》为系统生成或原始表保留字段。
+- MAE | double | 可空=YES | 键=- | 字段《MAE》为系统生成或原始表保留字段。
+- MAPE(%) | double | 可空=YES | 键=- | 字段《MAPE(%)》为系统生成或原始表保留字段。
+- R2 | double | 可空=YES | 键=- | 字段《R2》为系统生成或原始表保留字段。
+- 峰时段RMSE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《峰时段RMSE》，含义通常与列名一致。
+- 尖峰样本RMSE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《尖峰样本RMSE》，含义通常与列名一致。
+- 平均融合权重 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《平均融合权重》，含义通常与列名一致。
+- 综合评分(越低越好) | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《综合评分(越低越好)》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_business_summary
+类别：预测结果历史表
+用途：存储结果文件《19_业务统计摘要.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：26
+常用调用 SQL：
+SELECT * FROM `result_business_summary` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- 指标 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《指标》，含义通常与列名一致。
+- 值 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《值》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_candidate_validation
+类别：预测结果历史表
+用途：存储结果文件《05_候选模型验证集结果.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：5
+常用调用 SQL：
+SELECT * FROM `result_candidate_validation` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- 模型 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《模型》，含义通常与列名一致。
+- MAE | double | 可空=YES | 键=- | 字段《MAE》为系统生成或原始表保留字段。
+- RMSE | double | 可空=YES | 键=- | 字段《RMSE》为系统生成或原始表保留字段。
+- MAPE(%) | double | 可空=YES | 键=- | 字段《MAPE(%)》为系统生成或原始表保留字段。
+- R2 | double | 可空=YES | 键=- | 字段《R2》为系统生成或原始表保留字段。
+- 峰时段RMSE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《峰时段RMSE》，含义通常与列名一致。
+- 尖峰样本RMSE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《尖峰样本RMSE》，含义通常与列名一致。
+- 综合评分(越低越好) | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《综合评分(越低越好)》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_data_leakage_check
+类别：预测结果历史表
+用途：存储结果文件《03_数据泄漏检查报告.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：34
+常用调用 SQL：
+SELECT * FROM `result_data_leakage_check` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- 字段名 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《字段名》，含义通常与列名一致。
+- 泄漏风险等级 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《泄漏风险等级》，含义通常与列名一致。
+- 是否禁用 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《是否禁用》，含义通常与列名一致。
+- 说明 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《说明》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_data_quality_check
+类别：预测结果历史表
+用途：存储结果文件《01_数据质量检查.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：34
+常用调用 SQL：
+SELECT * FROM `result_data_quality_check` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- 字段名 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《字段名》，含义通常与列名一致。
+- 数据类型 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《数据类型》，含义通常与列名一致。
+- 缺失值数量 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《缺失值数量》，含义通常与列名一致。
+- 缺失率(%) | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《缺失率(%)》，含义通常与列名一致。
+- 唯一值数量 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《唯一值数量》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_feature_importance
+类别：预测结果历史表
+用途：存储结果文件《13_特征重要性.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：150
+常用调用 SQL：
+SELECT * FROM `result_feature_importance` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- 特征 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《特征》，含义通常与列名一致。
+- 重要性 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《重要性》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_forward_24h_demo
+类别：预测结果历史表
+用途：存储结果文件《18_未来24小时预测结果_演示版.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：24
+常用调用 SQL：
+SELECT * FROM `result_forward_24h_demo` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `result_forward_24h_demo` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- datetime | datetime | 可空=YES | 键=MUL | 小时级时间戳。
+- 基础模型预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《基础模型预测值》，含义通常与列名一致。
+- 高峰专项模型预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《高峰专项模型预测值》，含义通常与列名一致。
+- 尖峰风险概率 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《尖峰风险概率》，含义通常与列名一致。
+- 融合权重 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《融合权重》，含义通常与列名一致。
+- 预测的未来24小时日前电价 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《预测的未来24小时日前电价》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_forward_24h_formal
+类别：预测结果历史表
+用途：存储结果文件《18_未来24小时预测结果_正式版.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：24
+常用调用 SQL：
+SELECT * FROM `result_forward_24h_formal` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `result_forward_24h_formal` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- datetime | datetime | 可空=YES | 键=MUL | 小时级时间戳。
+- forecast_anchor_time | datetime | 可空=YES | 键=MUL | 字段《forecast_anchor_time》为系统生成或原始表保留字段。
+- forecast_evaluated_at | datetime | 可空=YES | 键=MUL | 负荷预测发布时间。
+- forecast_mode | text | 可空=YES | 键=- | 未来24小时预测口径，例如正式前瞻版或演示版。
+- forecast_load | bigint | 可空=YES | 键=- | 预测负荷。
+- forecast_load_source | text | 可空=YES | 键=- | 字段《forecast_load_source》为系统生成或原始表保留字段。
+- future_weather_source | text | 可空=YES | 键=- | 字段《future_weather_source》为系统生成或原始表保留字段。
+- actual_load_proxy | double | 可空=YES | 键=- | 字段《actual_load_proxy》为系统生成或原始表保留字段。
+- actual_load_proxy_source | text | 可空=YES | 键=- | 字段《actual_load_proxy_source》为系统生成或原始表保留字段。
+- rt_spread_proxy | double | 可空=YES | 键=- | 字段《rt_spread_proxy》为系统生成或原始表保留字段。
+- rt_spread_proxy_source | text | 可空=YES | 键=- | 字段《rt_spread_proxy_source》为系统生成或原始表保留字段。
+- 基础模型预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《基础模型预测值》，含义通常与列名一致。
+- 高峰专项模型预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《高峰专项模型预测值》，含义通常与列名一致。
+- 尖峰风险概率 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《尖峰风险概率》，含义通常与列名一致。
+- 融合权重 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《融合权重》，含义通常与列名一致。
+- 预测的未来24小时日前电价 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《预测的未来24小时日前电价》，含义通常与列名一致。
+- 缺失特征填补数量 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《缺失特征填补数量》，含义通常与列名一致。
+- 剩余缺失特征数量 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《剩余缺失特征数量》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_forward_24h_formal_features
+类别：预测结果历史表
+用途：存储结果文件《18_未来24小时预测输入特征_正式版.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：24
+常用调用 SQL：
+SELECT * FROM `result_forward_24h_formal_features` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `result_forward_24h_formal_features` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- datetime | datetime | 可空=YES | 键=MUL | 小时级时间戳。
+- hour | bigint | 可空=YES | 键=- | 字段《hour》为系统生成或原始表保留字段。
+- day_of_week | bigint | 可空=YES | 键=- | 字段《day_of_week》为系统生成或原始表保留字段。
+- month | bigint | 可空=YES | 键=- | 字段《month》为系统生成或原始表保留字段。
+- day | bigint | 可空=YES | 键=- | 字段《day》为系统生成或原始表保留字段。
+- year | bigint | 可空=YES | 键=- | 字段《year》为系统生成或原始表保留字段。
+- day_of_year | bigint | 可空=YES | 键=- | 字段《day_of_year》为系统生成或原始表保留字段。
+- week_of_year | bigint | 可空=YES | 键=- | 字段《week_of_year》为系统生成或原始表保留字段。
+- is_weekend | bigint | 可空=YES | 键=- | 字段《is_weekend》为系统生成或原始表保留字段。
+- is_month_start | bigint | 可空=YES | 键=- | 字段《is_month_start》为系统生成或原始表保留字段。
+- is_month_end | bigint | 可空=YES | 键=- | 字段《is_month_end》为系统生成或原始表保留字段。
+- hour_sin | double | 可空=YES | 键=- | 字段《hour_sin》为系统生成或原始表保留字段。
+- hour_cos | double | 可空=YES | 键=- | 字段《hour_cos》为系统生成或原始表保留字段。
+- dow_sin | double | 可空=YES | 键=- | 字段《dow_sin》为系统生成或原始表保留字段。
+- dow_cos | double | 可空=YES | 键=- | 字段《dow_cos》为系统生成或原始表保留字段。
+- month_sin | bigint | 可空=YES | 键=- | 字段《month_sin》为系统生成或原始表保留字段。
+- month_cos | double | 可空=YES | 键=- | 字段《month_cos》为系统生成或原始表保留字段。
+- doy_sin | double | 可空=YES | 键=- | 字段《doy_sin》为系统生成或原始表保留字段。
+- doy_cos | double | 可空=YES | 键=- | 字段《doy_cos》为系统生成或原始表保留字段。
+- forecast_load | bigint | 可空=YES | 键=- | 预测负荷。
+- forecast_issue_lead_hours | double | 可空=YES | 键=- | 字段《forecast_issue_lead_hours》为系统生成或原始表保留字段。
+- is_peak_hour | bigint | 可空=YES | 键=- | 字段《is_peak_hour》为系统生成或原始表保留字段。
+- is_valley_hour | bigint | 可空=YES | 键=- | 字段《is_valley_hour》为系统生成或原始表保留字段。
+- is_morning_peak | bigint | 可空=YES | 键=- | 字段《is_morning_peak》为系统生成或原始表保留字段。
+- is_evening_peak | bigint | 可空=YES | 键=- | 字段《is_evening_peak》为系统生成或原始表保留字段。
+- is_transition_hour | bigint | 可空=YES | 键=- | 字段《is_transition_hour》为系统生成或原始表保留字段。
+- forecast_load_change_1h_safe | bigint | 可空=YES | 键=- | 字段《forecast_load_change_1h_safe》为系统生成或原始表保留字段。
+- forecast_load_change_24h_safe | bigint | 可空=YES | 键=- | 字段《forecast_load_change_24h_safe》为系统生成或原始表保留字段。
+- forecast_vs_hist24_ratio | double | 可空=YES | 键=- | 字段《forecast_vs_hist24_ratio》为系统生成或原始表保留字段。
+- forecast_load_x_peak | bigint | 可空=YES | 键=- | 字段《forecast_load_x_peak》为系统生成或原始表保留字段。
+- forecast_load_change_1h_x_peak | bigint | 可空=YES | 键=- | 字段《forecast_load_change_1h_x_peak》为系统生成或原始表保留字段。
+- forecast_load_change_24h_x_peak | bigint | 可空=YES | 键=- | 字段《forecast_load_change_24h_x_peak》为系统生成或原始表保留字段。
+- da_price_hist_hour_mean | double | 可空=YES | 键=- | 字段《da_price_hist_hour_mean》为系统生成或原始表保留字段。
+- da_price_hist_hour_std | double | 可空=YES | 键=- | 字段《da_price_hist_hour_std》为系统生成或原始表保留字段。
+- da_price_hist_dow_mean | double | 可空=YES | 键=- | 字段《da_price_hist_dow_mean》为系统生成或原始表保留字段。
+- da_price_hist_month_mean | double | 可空=YES | 键=- | 字段《da_price_hist_month_mean》为系统生成或原始表保留字段。
+- da_price_hist_weekend_mean | double | 可空=YES | 键=- | 字段《da_price_hist_weekend_mean》为系统生成或原始表保留字段。
+- da_price_lag_1 | double | 可空=YES | 键=- | 字段《da_price_lag_1》为系统生成或原始表保留字段。
+- da_price_lag_2 | double | 可空=YES | 键=- | 字段《da_price_lag_2》为系统生成或原始表保留字段。
+- da_price_lag_3 | double | 可空=YES | 键=- | 字段《da_price_lag_3》为系统生成或原始表保留字段。
+- da_price_lag_6 | double | 可空=YES | 键=- | 字段《da_price_lag_6》为系统生成或原始表保留字段。
+- da_price_lag_12 | double | 可空=YES | 键=- | 字段《da_price_lag_12》为系统生成或原始表保留字段。
+- da_price_lag_18 | double | 可空=YES | 键=- | 字段《da_price_lag_18》为系统生成或原始表保留字段。
+- da_price_lag_24 | double | 可空=YES | 键=- | 字段《da_price_lag_24》为系统生成或原始表保留字段。
+- da_price_lag_25 | double | 可空=YES | 键=- | 字段《da_price_lag_25》为系统生成或原始表保留字段。
+- da_price_lag_48 | double | 可空=YES | 键=- | 字段《da_price_lag_48》为系统生成或原始表保留字段。
+- da_price_lag_72 | double | 可空=YES | 键=- | 字段《da_price_lag_72》为系统生成或原始表保留字段。
+- da_price_lag_96 | double | 可空=YES | 键=- | 字段《da_price_lag_96》为系统生成或原始表保留字段。
+- da_price_lag_168 | double | 可空=YES | 键=- | 字段《da_price_lag_168》为系统生成或原始表保留字段。
+- da_price_lag_169 | double | 可空=YES | 键=- | 字段《da_price_lag_169》为系统生成或原始表保留字段。
+- price_hist_change_1h | double | 可空=YES | 键=- | 字段《price_hist_change_1h》为系统生成或原始表保留字段。
+- price_hist_change_24h | double | 可空=YES | 键=- | 字段《price_hist_change_24h》为系统生成或原始表保留字段。
+- price_hist_ratio_1h | double | 可空=YES | 键=- | 字段《price_hist_ratio_1h》为系统生成或原始表保留字段。
+- price_hist_ratio_24h | double | 可空=YES | 键=- | 字段《price_hist_ratio_24h》为系统生成或原始表保留字段。
+- price_spread_rt_minus_da_lag_1 | double | 可空=YES | 键=- | 字段《price_spread_rt_minus_da_lag_1》为系统生成或原始表保留字段。
+- price_spread_rt_minus_da_lag_24 | double | 可空=YES | 键=- | 字段《price_spread_rt_minus_da_lag_24》为系统生成或原始表保留字段。
+- price_spread_rt_minus_da_lag_168 | double | 可空=YES | 键=- | 字段《price_spread_rt_minus_da_lag_168》为系统生成或原始表保留字段。
+- price_hist_gap_vs_yesterday_same_hour | double | 可空=YES | 键=- | 字段《price_hist_gap_vs_yesterday_same_hour》为系统生成或原始表保留字段。
+- price_hist_change_1h_x_peak | double | 可空=YES | 键=- | 字段《price_hist_change_1h_x_peak》为系统生成或原始表保留字段。
+- price_gap_yesterday_x_peak | double | 可空=YES | 键=- | 字段《price_gap_yesterday_x_peak》为系统生成或原始表保留字段。
+- da_price_lag_1_x_peak | double | 可空=YES | 键=- | 字段《da_price_lag_1_x_peak》为系统生成或原始表保留字段。
+- da_price_roll_mean_6_x_peak | double | 可空=YES | 键=- | 字段《da_price_roll_mean_6_x_peak》为系统生成或原始表保留字段。
+- da_price_hist_hour_mean_x_peak | double | 可空=YES | 键=- | 字段《da_price_hist_hour_mean_x_peak》为系统生成或原始表保留字段。
+- recent_price_tightness | double | 可空=YES | 键=- | 字段《recent_price_tightness》为系统生成或原始表保留字段。
+- hourly_pressure_proxy | double | 可空=YES | 键=- | 字段《hourly_pressure_proxy》为系统生成或原始表保留字段。
+- forecast_load_lag_1 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_1》为系统生成或原始表保留字段。
+- forecast_load_lag_2 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_2》为系统生成或原始表保留字段。
+- forecast_load_lag_24 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_24》为系统生成或原始表保留字段。
+- forecast_load_lag_25 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_25》为系统生成或原始表保留字段。
+- forecast_load_lag_48 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_48》为系统生成或原始表保留字段。
+- forecast_load_lag_168 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_168》为系统生成或原始表保留字段。
+- actual_load_lag_1 | double | 可空=YES | 键=- | 字段《actual_load_lag_1》为系统生成或原始表保留字段。
+- actual_load_lag_2 | double | 可空=YES | 键=- | 字段《actual_load_lag_2》为系统生成或原始表保留字段。
+- actual_load_lag_24 | double | 可空=YES | 键=- | 字段《actual_load_lag_24》为系统生成或原始表保留字段。
+- actual_load_lag_25 | double | 可空=YES | 键=- | 字段《actual_load_lag_25》为系统生成或原始表保留字段。
+- actual_load_lag_48 | double | 可空=YES | 键=- | 字段《actual_load_lag_48》为系统生成或原始表保留字段。
+- actual_load_lag_168 | double | 可空=YES | 键=- | 字段《actual_load_lag_168》为系统生成或原始表保留字段。
+- actual_load_hist_change_1h | double | 可空=YES | 键=- | 字段《actual_load_hist_change_1h》为系统生成或原始表保留字段。
+- actual_load_hist_change_24h | double | 可空=YES | 键=- | 字段《actual_load_hist_change_24h》为系统生成或原始表保留字段。
+- temperature_lag_1 | double | 可空=YES | 键=- | 字段《temperature_lag_1》为系统生成或原始表保留字段。
+- temperature_lag_2 | double | 可空=YES | 键=- | 字段《temperature_lag_2》为系统生成或原始表保留字段。
+- temperature_lag_24 | double | 可空=YES | 键=- | 字段《temperature_lag_24》为系统生成或原始表保留字段。
+- temperature_lag_48 | double | 可空=YES | 键=- | 字段《temperature_lag_48》为系统生成或原始表保留字段。
+- temperature_lag_168 | double | 可空=YES | 键=- | 字段《temperature_lag_168》为系统生成或原始表保留字段。
+- wind_speed_lag_1 | double | 可空=YES | 键=- | 字段《wind_speed_lag_1》为系统生成或原始表保留字段。
+- wind_speed_lag_24 | double | 可空=YES | 键=- | 字段《wind_speed_lag_24》为系统生成或原始表保留字段。
+- wind_speed_lag_48 | double | 可空=YES | 键=- | 字段《wind_speed_lag_48》为系统生成或原始表保留字段。
+- precipitation_lag_1 | bigint | 可空=YES | 键=- | 字段《precipitation_lag_1》为系统生成或原始表保留字段。
+- precipitation_lag_24 | bigint | 可空=YES | 键=- | 字段《precipitation_lag_24》为系统生成或原始表保留字段。
+- precipitation_lag_48 | bigint | 可空=YES | 键=- | 字段《precipitation_lag_48》为系统生成或原始表保留字段。
+- temperature_lag_1_sq | double | 可空=YES | 键=- | 字段《temperature_lag_1_sq》为系统生成或原始表保留字段。
+- cooling_degree_lag_1 | double | 可空=YES | 键=- | 字段《cooling_degree_lag_1》为系统生成或原始表保留字段。
+- heating_degree_lag_1 | double | 可空=YES | 键=- | 字段《heating_degree_lag_1》为系统生成或原始表保留字段。
+- temp_hist_change_1h | double | 可空=YES | 键=- | 字段《temp_hist_change_1h》为系统生成或原始表保留字段。
+- temp_hist_change_24h | double | 可空=YES | 键=- | 字段《temp_hist_change_24h》为系统生成或原始表保留字段。
+- da_price_roll_mean_6 | double | 可空=YES | 键=- | 字段《da_price_roll_mean_6》为系统生成或原始表保留字段。
+- da_price_roll_std_6 | double | 可空=YES | 键=- | 字段《da_price_roll_std_6》为系统生成或原始表保留字段。
+- da_price_roll_median_6 | double | 可空=YES | 键=- | 字段《da_price_roll_median_6》为系统生成或原始表保留字段。
+- da_price_roll_mean_12 | double | 可空=YES | 键=- | 字段《da_price_roll_mean_12》为系统生成或原始表保留字段。
+- da_price_roll_std_12 | double | 可空=YES | 键=- | 字段《da_price_roll_std_12》为系统生成或原始表保留字段。
+- da_price_roll_median_12 | double | 可空=YES | 键=- | 字段《da_price_roll_median_12》为系统生成或原始表保留字段。
+- da_price_roll_mean_24 | double | 可空=YES | 键=- | 字段《da_price_roll_mean_24》为系统生成或原始表保留字段。
+- da_price_roll_std_24 | double | 可空=YES | 键=- | 字段《da_price_roll_std_24》为系统生成或原始表保留字段。
+- da_price_roll_min_24 | double | 可空=YES | 键=- | 字段《da_price_roll_min_24》为系统生成或原始表保留字段。
+- da_price_roll_max_24 | double | 可空=YES | 键=- | 字段《da_price_roll_max_24》为系统生成或原始表保留字段。
+- da_price_roll_median_24 | double | 可空=YES | 键=- | 字段《da_price_roll_median_24》为系统生成或原始表保留字段。
+- da_price_roll_mean_48 | double | 可空=YES | 键=- | 字段《da_price_roll_mean_48》为系统生成或原始表保留字段。
+- da_price_roll_std_48 | double | 可空=YES | 键=- | 字段《da_price_roll_std_48》为系统生成或原始表保留字段。
+- da_price_roll_median_48 | double | 可空=YES | 键=- | 字段《da_price_roll_median_48》为系统生成或原始表保留字段。
+- da_price_roll_mean_168 | double | 可空=YES | 键=- | 字段《da_price_roll_mean_168》为系统生成或原始表保留字段。
+- da_price_roll_std_168 | double | 可空=YES | 键=- | 字段《da_price_roll_std_168》为系统生成或原始表保留字段。
+- da_price_roll_min_168 | double | 可空=YES | 键=- | 字段《da_price_roll_min_168》为系统生成或原始表保留字段。
+- da_price_roll_max_168 | double | 可空=YES | 键=- | 字段《da_price_roll_max_168》为系统生成或原始表保留字段。
+- da_price_roll_median_168 | double | 可空=YES | 键=- | 字段《da_price_roll_median_168》为系统生成或原始表保留字段。
+- forecast_load_roll_mean_24 | double | 可空=YES | 键=- | 字段《forecast_load_roll_mean_24》为系统生成或原始表保留字段。
+- forecast_load_roll_std_24 | double | 可空=YES | 键=- | 字段《forecast_load_roll_std_24》为系统生成或原始表保留字段。
+- forecast_load_roll_median_24 | double | 可空=YES | 键=- | 字段《forecast_load_roll_median_24》为系统生成或原始表保留字段。
+- forecast_load_roll_mean_48 | double | 可空=YES | 键=- | 字段《forecast_load_roll_mean_48》为系统生成或原始表保留字段。
+- forecast_load_roll_std_48 | double | 可空=YES | 键=- | 字段《forecast_load_roll_std_48》为系统生成或原始表保留字段。
+- forecast_load_roll_mean_168 | double | 可空=YES | 键=- | 字段《forecast_load_roll_mean_168》为系统生成或原始表保留字段。
+- forecast_load_roll_std_168 | double | 可空=YES | 键=- | 字段《forecast_load_roll_std_168》为系统生成或原始表保留字段。
+- actual_load_roll_mean_24 | double | 可空=YES | 键=- | 字段《actual_load_roll_mean_24》为系统生成或原始表保留字段。
+- actual_load_roll_std_24 | double | 可空=YES | 键=- | 字段《actual_load_roll_std_24》为系统生成或原始表保留字段。
+- actual_load_roll_mean_168 | double | 可空=YES | 键=- | 字段《actual_load_roll_mean_168》为系统生成或原始表保留字段。
+- actual_load_roll_std_168 | double | 可空=YES | 键=- | 字段《actual_load_roll_std_168》为系统生成或原始表保留字段。
+- temperature_roll_mean_24 | double | 可空=YES | 键=- | 字段《temperature_roll_mean_24》为系统生成或原始表保留字段。
+- temperature_roll_std_24 | double | 可空=YES | 键=- | 字段《temperature_roll_std_24》为系统生成或原始表保留字段。
+- temperature_roll_mean_168 | double | 可空=YES | 键=- | 字段《temperature_roll_mean_168》为系统生成或原始表保留字段。
+- temperature_roll_std_168 | double | 可空=YES | 键=- | 字段《temperature_roll_std_168》为系统生成或原始表保留字段。
+- wind_speed_roll_mean_24 | double | 可空=YES | 键=- | 字段《wind_speed_roll_mean_24》为系统生成或原始表保留字段。
+- wind_speed_roll_std_24 | double | 可空=YES | 键=- | 字段《wind_speed_roll_std_24》为系统生成或原始表保留字段。
+- precipitation_roll_mean_24 | bigint | 可空=YES | 键=- | 字段《precipitation_roll_mean_24》为系统生成或原始表保留字段。
+- precipitation_roll_std_24 | bigint | 可空=YES | 键=- | 字段《precipitation_roll_std_24》为系统生成或原始表保留字段。
+- da_price_ewm_mean_6 | double | 可空=YES | 键=- | 字段《da_price_ewm_mean_6》为系统生成或原始表保留字段。
+- da_price_ewm_std_6 | double | 可空=YES | 键=- | 字段《da_price_ewm_std_6》为系统生成或原始表保留字段。
+- da_price_ewm_mean_24 | double | 可空=YES | 键=- | 字段《da_price_ewm_mean_24》为系统生成或原始表保留字段。
+- da_price_ewm_std_24 | double | 可空=YES | 键=- | 字段《da_price_ewm_std_24》为系统生成或原始表保留字段。
+- da_price_ewm_mean_168 | double | 可空=YES | 键=- | 字段《da_price_ewm_mean_168》为系统生成或原始表保留字段。
+- da_price_ewm_std_168 | double | 可空=YES | 键=- | 字段《da_price_ewm_std_168》为系统生成或原始表保留字段。
+- forecast_load_ewm_mean_24 | double | 可空=YES | 键=- | 字段《forecast_load_ewm_mean_24》为系统生成或原始表保留字段。
+- forecast_load_ewm_std_24 | double | 可空=YES | 键=- | 字段《forecast_load_ewm_std_24》为系统生成或原始表保留字段。
+- forecast_load_ewm_mean_168 | double | 可空=YES | 键=- | 字段《forecast_load_ewm_mean_168》为系统生成或原始表保留字段。
+- forecast_load_ewm_std_168 | double | 可空=YES | 键=- | 字段《forecast_load_ewm_std_168》为系统生成或原始表保留字段。
+- actual_load_ewm_mean_24 | double | 可空=YES | 键=- | 字段《actual_load_ewm_mean_24》为系统生成或原始表保留字段。
+- actual_load_ewm_std_24 | double | 可空=YES | 键=- | 字段《actual_load_ewm_std_24》为系统生成或原始表保留字段。
+- actual_load_ewm_mean_168 | double | 可空=YES | 键=- | 字段《actual_load_ewm_mean_168》为系统生成或原始表保留字段。
+- actual_load_ewm_std_168 | double | 可空=YES | 键=- | 字段《actual_load_ewm_std_168》为系统生成或原始表保留字段。
+- temperature_ewm_mean_24 | double | 可空=YES | 键=- | 字段《temperature_ewm_mean_24》为系统生成或原始表保留字段。
+- temperature_ewm_std_24 | double | 可空=YES | 键=- | 字段《temperature_ewm_std_24》为系统生成或原始表保留字段。
+- temperature_ewm_mean_168 | double | 可空=YES | 键=- | 字段《temperature_ewm_mean_168》为系统生成或原始表保留字段。
+- temperature_ewm_std_168 | double | 可空=YES | 键=- | 字段《temperature_ewm_std_168》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：result_hourly_error_stats
+类别：预测结果历史表
+用途：存储结果文件《15_按小时误差统计.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：24
+常用调用 SQL：
+SELECT * FROM `result_hourly_error_stats` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- hour | bigint | 可空=YES | 键=- | 字段《hour》为系统生成或原始表保留字段。
+- 小时样本量 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《小时样本量》，含义通常与列名一致。
+- MAE | double | 可空=YES | 键=- | 字段《MAE》为系统生成或原始表保留字段。
+- RMSE | double | 可空=YES | 键=- | 字段《RMSE》为系统生成或原始表保留字段。
+- 最大绝对误差 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《最大绝对误差》，含义通常与列名一致。
+- 异常点数量 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《异常点数量》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_model_evaluation
+类别：预测结果历史表
+用途：存储结果文件《10_模型评估结果.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：6
+常用调用 SQL：
+SELECT * FROM `result_model_evaluation` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- 模型 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《模型》，含义通常与列名一致。
+- MAE | double | 可空=YES | 键=- | 字段《MAE》为系统生成或原始表保留字段。
+- RMSE | double | 可空=YES | 键=- | 字段《RMSE》为系统生成或原始表保留字段。
+- MAPE(%) | double | 可空=YES | 键=- | 字段《MAPE(%)》为系统生成或原始表保留字段。
+- R2 | double | 可空=YES | 键=- | 字段《R2》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：result_model_feature_table
+类别：预测结果历史表
+用途：存储结果文件《04_特征工程后建模表.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：17261
+常用调用 SQL：
+SELECT * FROM `result_model_feature_table` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `result_model_feature_table` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- datetime | datetime | 可空=YES | 键=MUL | 小时级时间戳。
+- da_price | double | 可空=YES | 键=- | 日前电价。
+- hour | bigint | 可空=YES | 键=- | 字段《hour》为系统生成或原始表保留字段。
+- day_of_week | bigint | 可空=YES | 键=- | 字段《day_of_week》为系统生成或原始表保留字段。
+- month | bigint | 可空=YES | 键=- | 字段《month》为系统生成或原始表保留字段。
+- day | bigint | 可空=YES | 键=- | 字段《day》为系统生成或原始表保留字段。
+- year | bigint | 可空=YES | 键=- | 字段《year》为系统生成或原始表保留字段。
+- day_of_year | bigint | 可空=YES | 键=- | 字段《day_of_year》为系统生成或原始表保留字段。
+- week_of_year | bigint | 可空=YES | 键=- | 字段《week_of_year》为系统生成或原始表保留字段。
+- is_weekend | bigint | 可空=YES | 键=- | 字段《is_weekend》为系统生成或原始表保留字段。
+- is_month_start | bigint | 可空=YES | 键=- | 字段《is_month_start》为系统生成或原始表保留字段。
+- is_month_end | bigint | 可空=YES | 键=- | 字段《is_month_end》为系统生成或原始表保留字段。
+- hour_sin | double | 可空=YES | 键=- | 字段《hour_sin》为系统生成或原始表保留字段。
+- hour_cos | double | 可空=YES | 键=- | 字段《hour_cos》为系统生成或原始表保留字段。
+- dow_sin | double | 可空=YES | 键=- | 字段《dow_sin》为系统生成或原始表保留字段。
+- dow_cos | double | 可空=YES | 键=- | 字段《dow_cos》为系统生成或原始表保留字段。
+- month_sin | double | 可空=YES | 键=- | 字段《month_sin》为系统生成或原始表保留字段。
+- month_cos | double | 可空=YES | 键=- | 字段《month_cos》为系统生成或原始表保留字段。
+- doy_sin | double | 可空=YES | 键=- | 字段《doy_sin》为系统生成或原始表保留字段。
+- doy_cos | double | 可空=YES | 键=- | 字段《doy_cos》为系统生成或原始表保留字段。
+- forecast_load | bigint | 可空=YES | 键=- | 预测负荷。
+- forecast_issue_lead_hours | double | 可空=YES | 键=- | 字段《forecast_issue_lead_hours》为系统生成或原始表保留字段。
+- is_peak_hour | bigint | 可空=YES | 键=- | 字段《is_peak_hour》为系统生成或原始表保留字段。
+- is_valley_hour | bigint | 可空=YES | 键=- | 字段《is_valley_hour》为系统生成或原始表保留字段。
+- is_morning_peak | bigint | 可空=YES | 键=- | 字段《is_morning_peak》为系统生成或原始表保留字段。
+- is_evening_peak | bigint | 可空=YES | 键=- | 字段《is_evening_peak》为系统生成或原始表保留字段。
+- is_transition_hour | bigint | 可空=YES | 键=- | 字段《is_transition_hour》为系统生成或原始表保留字段。
+- forecast_load_change_1h_safe | bigint | 可空=YES | 键=- | 字段《forecast_load_change_1h_safe》为系统生成或原始表保留字段。
+- forecast_load_change_24h_safe | bigint | 可空=YES | 键=- | 字段《forecast_load_change_24h_safe》为系统生成或原始表保留字段。
+- forecast_vs_hist24_ratio | double | 可空=YES | 键=- | 字段《forecast_vs_hist24_ratio》为系统生成或原始表保留字段。
+- forecast_load_x_peak | bigint | 可空=YES | 键=- | 字段《forecast_load_x_peak》为系统生成或原始表保留字段。
+- forecast_load_change_1h_x_peak | bigint | 可空=YES | 键=- | 字段《forecast_load_change_1h_x_peak》为系统生成或原始表保留字段。
+- forecast_load_change_24h_x_peak | bigint | 可空=YES | 键=- | 字段《forecast_load_change_24h_x_peak》为系统生成或原始表保留字段。
+- da_price_hist_hour_mean | double | 可空=YES | 键=- | 字段《da_price_hist_hour_mean》为系统生成或原始表保留字段。
+- da_price_hist_hour_std | double | 可空=YES | 键=- | 字段《da_price_hist_hour_std》为系统生成或原始表保留字段。
+- da_price_hist_dow_mean | double | 可空=YES | 键=- | 字段《da_price_hist_dow_mean》为系统生成或原始表保留字段。
+- da_price_hist_month_mean | double | 可空=YES | 键=- | 字段《da_price_hist_month_mean》为系统生成或原始表保留字段。
+- da_price_hist_weekend_mean | double | 可空=YES | 键=- | 字段《da_price_hist_weekend_mean》为系统生成或原始表保留字段。
+- da_price_lag_1 | double | 可空=YES | 键=- | 字段《da_price_lag_1》为系统生成或原始表保留字段。
+- da_price_lag_2 | double | 可空=YES | 键=- | 字段《da_price_lag_2》为系统生成或原始表保留字段。
+- da_price_lag_3 | double | 可空=YES | 键=- | 字段《da_price_lag_3》为系统生成或原始表保留字段。
+- da_price_lag_6 | double | 可空=YES | 键=- | 字段《da_price_lag_6》为系统生成或原始表保留字段。
+- da_price_lag_12 | double | 可空=YES | 键=- | 字段《da_price_lag_12》为系统生成或原始表保留字段。
+- da_price_lag_18 | double | 可空=YES | 键=- | 字段《da_price_lag_18》为系统生成或原始表保留字段。
+- da_price_lag_24 | double | 可空=YES | 键=- | 字段《da_price_lag_24》为系统生成或原始表保留字段。
+- da_price_lag_25 | double | 可空=YES | 键=- | 字段《da_price_lag_25》为系统生成或原始表保留字段。
+- da_price_lag_48 | double | 可空=YES | 键=- | 字段《da_price_lag_48》为系统生成或原始表保留字段。
+- da_price_lag_72 | double | 可空=YES | 键=- | 字段《da_price_lag_72》为系统生成或原始表保留字段。
+- da_price_lag_96 | double | 可空=YES | 键=- | 字段《da_price_lag_96》为系统生成或原始表保留字段。
+- da_price_lag_168 | double | 可空=YES | 键=- | 字段《da_price_lag_168》为系统生成或原始表保留字段。
+- da_price_lag_169 | double | 可空=YES | 键=- | 字段《da_price_lag_169》为系统生成或原始表保留字段。
+- price_hist_change_1h | double | 可空=YES | 键=- | 字段《price_hist_change_1h》为系统生成或原始表保留字段。
+- price_hist_change_24h | double | 可空=YES | 键=- | 字段《price_hist_change_24h》为系统生成或原始表保留字段。
+- price_hist_ratio_1h | double | 可空=YES | 键=- | 字段《price_hist_ratio_1h》为系统生成或原始表保留字段。
+- price_hist_ratio_24h | double | 可空=YES | 键=- | 字段《price_hist_ratio_24h》为系统生成或原始表保留字段。
+- price_spread_rt_minus_da_lag_1 | double | 可空=YES | 键=- | 字段《price_spread_rt_minus_da_lag_1》为系统生成或原始表保留字段。
+- price_spread_rt_minus_da_lag_24 | double | 可空=YES | 键=- | 字段《price_spread_rt_minus_da_lag_24》为系统生成或原始表保留字段。
+- price_spread_rt_minus_da_lag_168 | double | 可空=YES | 键=- | 字段《price_spread_rt_minus_da_lag_168》为系统生成或原始表保留字段。
+- price_hist_gap_vs_yesterday_same_hour | double | 可空=YES | 键=- | 字段《price_hist_gap_vs_yesterday_same_hour》为系统生成或原始表保留字段。
+- price_hist_change_1h_x_peak | double | 可空=YES | 键=- | 字段《price_hist_change_1h_x_peak》为系统生成或原始表保留字段。
+- price_gap_yesterday_x_peak | double | 可空=YES | 键=- | 字段《price_gap_yesterday_x_peak》为系统生成或原始表保留字段。
+- da_price_lag_1_x_peak | double | 可空=YES | 键=- | 字段《da_price_lag_1_x_peak》为系统生成或原始表保留字段。
+- da_price_roll_mean_6_x_peak | double | 可空=YES | 键=- | 字段《da_price_roll_mean_6_x_peak》为系统生成或原始表保留字段。
+- da_price_hist_hour_mean_x_peak | double | 可空=YES | 键=- | 字段《da_price_hist_hour_mean_x_peak》为系统生成或原始表保留字段。
+- recent_price_tightness | double | 可空=YES | 键=- | 字段《recent_price_tightness》为系统生成或原始表保留字段。
+- hourly_pressure_proxy | double | 可空=YES | 键=- | 字段《hourly_pressure_proxy》为系统生成或原始表保留字段。
+- forecast_load_lag_1 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_1》为系统生成或原始表保留字段。
+- forecast_load_lag_2 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_2》为系统生成或原始表保留字段。
+- forecast_load_lag_24 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_24》为系统生成或原始表保留字段。
+- forecast_load_lag_25 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_25》为系统生成或原始表保留字段。
+- forecast_load_lag_48 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_48》为系统生成或原始表保留字段。
+- forecast_load_lag_168 | bigint | 可空=YES | 键=- | 字段《forecast_load_lag_168》为系统生成或原始表保留字段。
+- actual_load_lag_1 | double | 可空=YES | 键=- | 字段《actual_load_lag_1》为系统生成或原始表保留字段。
+- actual_load_lag_2 | double | 可空=YES | 键=- | 字段《actual_load_lag_2》为系统生成或原始表保留字段。
+- actual_load_lag_24 | double | 可空=YES | 键=- | 字段《actual_load_lag_24》为系统生成或原始表保留字段。
+- actual_load_lag_25 | double | 可空=YES | 键=- | 字段《actual_load_lag_25》为系统生成或原始表保留字段。
+- actual_load_lag_48 | double | 可空=YES | 键=- | 字段《actual_load_lag_48》为系统生成或原始表保留字段。
+- actual_load_lag_168 | double | 可空=YES | 键=- | 字段《actual_load_lag_168》为系统生成或原始表保留字段。
+- actual_load_hist_change_1h | double | 可空=YES | 键=- | 字段《actual_load_hist_change_1h》为系统生成或原始表保留字段。
+- actual_load_hist_change_24h | double | 可空=YES | 键=- | 字段《actual_load_hist_change_24h》为系统生成或原始表保留字段。
+- temperature_lag_1 | double | 可空=YES | 键=- | 字段《temperature_lag_1》为系统生成或原始表保留字段。
+- temperature_lag_2 | double | 可空=YES | 键=- | 字段《temperature_lag_2》为系统生成或原始表保留字段。
+- temperature_lag_24 | double | 可空=YES | 键=- | 字段《temperature_lag_24》为系统生成或原始表保留字段。
+- temperature_lag_48 | double | 可空=YES | 键=- | 字段《temperature_lag_48》为系统生成或原始表保留字段。
+- temperature_lag_168 | double | 可空=YES | 键=- | 字段《temperature_lag_168》为系统生成或原始表保留字段。
+- wind_speed_lag_1 | double | 可空=YES | 键=- | 字段《wind_speed_lag_1》为系统生成或原始表保留字段。
+- wind_speed_lag_24 | double | 可空=YES | 键=- | 字段《wind_speed_lag_24》为系统生成或原始表保留字段。
+- wind_speed_lag_48 | double | 可空=YES | 键=- | 字段《wind_speed_lag_48》为系统生成或原始表保留字段。
+- precipitation_lag_1 | double | 可空=YES | 键=- | 字段《precipitation_lag_1》为系统生成或原始表保留字段。
+- precipitation_lag_24 | double | 可空=YES | 键=- | 字段《precipitation_lag_24》为系统生成或原始表保留字段。
+- precipitation_lag_48 | double | 可空=YES | 键=- | 字段《precipitation_lag_48》为系统生成或原始表保留字段。
+- temperature_lag_1_sq | double | 可空=YES | 键=- | 字段《temperature_lag_1_sq》为系统生成或原始表保留字段。
+- cooling_degree_lag_1 | double | 可空=YES | 键=- | 字段《cooling_degree_lag_1》为系统生成或原始表保留字段。
+- heating_degree_lag_1 | double | 可空=YES | 键=- | 字段《heating_degree_lag_1》为系统生成或原始表保留字段。
+- temp_hist_change_1h | double | 可空=YES | 键=- | 字段《temp_hist_change_1h》为系统生成或原始表保留字段。
+- temp_hist_change_24h | double | 可空=YES | 键=- | 字段《temp_hist_change_24h》为系统生成或原始表保留字段。
+- da_price_roll_mean_6 | double | 可空=YES | 键=- | 字段《da_price_roll_mean_6》为系统生成或原始表保留字段。
+- da_price_roll_std_6 | double | 可空=YES | 键=- | 字段《da_price_roll_std_6》为系统生成或原始表保留字段。
+- da_price_roll_median_6 | double | 可空=YES | 键=- | 字段《da_price_roll_median_6》为系统生成或原始表保留字段。
+- da_price_roll_mean_12 | double | 可空=YES | 键=- | 字段《da_price_roll_mean_12》为系统生成或原始表保留字段。
+- da_price_roll_std_12 | double | 可空=YES | 键=- | 字段《da_price_roll_std_12》为系统生成或原始表保留字段。
+- da_price_roll_median_12 | double | 可空=YES | 键=- | 字段《da_price_roll_median_12》为系统生成或原始表保留字段。
+- da_price_roll_mean_24 | double | 可空=YES | 键=- | 字段《da_price_roll_mean_24》为系统生成或原始表保留字段。
+- da_price_roll_std_24 | double | 可空=YES | 键=- | 字段《da_price_roll_std_24》为系统生成或原始表保留字段。
+- da_price_roll_min_24 | double | 可空=YES | 键=- | 字段《da_price_roll_min_24》为系统生成或原始表保留字段。
+- da_price_roll_max_24 | double | 可空=YES | 键=- | 字段《da_price_roll_max_24》为系统生成或原始表保留字段。
+- da_price_roll_median_24 | double | 可空=YES | 键=- | 字段《da_price_roll_median_24》为系统生成或原始表保留字段。
+- da_price_roll_mean_48 | double | 可空=YES | 键=- | 字段《da_price_roll_mean_48》为系统生成或原始表保留字段。
+- da_price_roll_std_48 | double | 可空=YES | 键=- | 字段《da_price_roll_std_48》为系统生成或原始表保留字段。
+- da_price_roll_median_48 | double | 可空=YES | 键=- | 字段《da_price_roll_median_48》为系统生成或原始表保留字段。
+- da_price_roll_mean_168 | double | 可空=YES | 键=- | 字段《da_price_roll_mean_168》为系统生成或原始表保留字段。
+- da_price_roll_std_168 | double | 可空=YES | 键=- | 字段《da_price_roll_std_168》为系统生成或原始表保留字段。
+- da_price_roll_min_168 | double | 可空=YES | 键=- | 字段《da_price_roll_min_168》为系统生成或原始表保留字段。
+- da_price_roll_max_168 | double | 可空=YES | 键=- | 字段《da_price_roll_max_168》为系统生成或原始表保留字段。
+- da_price_roll_median_168 | double | 可空=YES | 键=- | 字段《da_price_roll_median_168》为系统生成或原始表保留字段。
+- forecast_load_roll_mean_24 | double | 可空=YES | 键=- | 字段《forecast_load_roll_mean_24》为系统生成或原始表保留字段。
+- forecast_load_roll_std_24 | double | 可空=YES | 键=- | 字段《forecast_load_roll_std_24》为系统生成或原始表保留字段。
+- forecast_load_roll_median_24 | double | 可空=YES | 键=- | 字段《forecast_load_roll_median_24》为系统生成或原始表保留字段。
+- forecast_load_roll_mean_48 | double | 可空=YES | 键=- | 字段《forecast_load_roll_mean_48》为系统生成或原始表保留字段。
+- forecast_load_roll_std_48 | double | 可空=YES | 键=- | 字段《forecast_load_roll_std_48》为系统生成或原始表保留字段。
+- forecast_load_roll_mean_168 | double | 可空=YES | 键=- | 字段《forecast_load_roll_mean_168》为系统生成或原始表保留字段。
+- forecast_load_roll_std_168 | double | 可空=YES | 键=- | 字段《forecast_load_roll_std_168》为系统生成或原始表保留字段。
+- actual_load_roll_mean_24 | double | 可空=YES | 键=- | 字段《actual_load_roll_mean_24》为系统生成或原始表保留字段。
+- actual_load_roll_std_24 | double | 可空=YES | 键=- | 字段《actual_load_roll_std_24》为系统生成或原始表保留字段。
+- actual_load_roll_mean_168 | double | 可空=YES | 键=- | 字段《actual_load_roll_mean_168》为系统生成或原始表保留字段。
+- actual_load_roll_std_168 | double | 可空=YES | 键=- | 字段《actual_load_roll_std_168》为系统生成或原始表保留字段。
+- temperature_roll_mean_24 | double | 可空=YES | 键=- | 字段《temperature_roll_mean_24》为系统生成或原始表保留字段。
+- temperature_roll_std_24 | double | 可空=YES | 键=- | 字段《temperature_roll_std_24》为系统生成或原始表保留字段。
+- temperature_roll_mean_168 | double | 可空=YES | 键=- | 字段《temperature_roll_mean_168》为系统生成或原始表保留字段。
+- temperature_roll_std_168 | double | 可空=YES | 键=- | 字段《temperature_roll_std_168》为系统生成或原始表保留字段。
+- wind_speed_roll_mean_24 | double | 可空=YES | 键=- | 字段《wind_speed_roll_mean_24》为系统生成或原始表保留字段。
+- wind_speed_roll_std_24 | double | 可空=YES | 键=- | 字段《wind_speed_roll_std_24》为系统生成或原始表保留字段。
+- precipitation_roll_mean_24 | double | 可空=YES | 键=- | 字段《precipitation_roll_mean_24》为系统生成或原始表保留字段。
+- precipitation_roll_std_24 | double | 可空=YES | 键=- | 字段《precipitation_roll_std_24》为系统生成或原始表保留字段。
+- da_price_ewm_mean_6 | double | 可空=YES | 键=- | 字段《da_price_ewm_mean_6》为系统生成或原始表保留字段。
+- da_price_ewm_std_6 | double | 可空=YES | 键=- | 字段《da_price_ewm_std_6》为系统生成或原始表保留字段。
+- da_price_ewm_mean_24 | double | 可空=YES | 键=- | 字段《da_price_ewm_mean_24》为系统生成或原始表保留字段。
+- da_price_ewm_std_24 | double | 可空=YES | 键=- | 字段《da_price_ewm_std_24》为系统生成或原始表保留字段。
+- da_price_ewm_mean_168 | double | 可空=YES | 键=- | 字段《da_price_ewm_mean_168》为系统生成或原始表保留字段。
+- da_price_ewm_std_168 | double | 可空=YES | 键=- | 字段《da_price_ewm_std_168》为系统生成或原始表保留字段。
+- forecast_load_ewm_mean_24 | double | 可空=YES | 键=- | 字段《forecast_load_ewm_mean_24》为系统生成或原始表保留字段。
+- forecast_load_ewm_std_24 | double | 可空=YES | 键=- | 字段《forecast_load_ewm_std_24》为系统生成或原始表保留字段。
+- forecast_load_ewm_mean_168 | double | 可空=YES | 键=- | 字段《forecast_load_ewm_mean_168》为系统生成或原始表保留字段。
+- forecast_load_ewm_std_168 | double | 可空=YES | 键=- | 字段《forecast_load_ewm_std_168》为系统生成或原始表保留字段。
+- actual_load_ewm_mean_24 | double | 可空=YES | 键=- | 字段《actual_load_ewm_mean_24》为系统生成或原始表保留字段。
+- actual_load_ewm_std_24 | double | 可空=YES | 键=- | 字段《actual_load_ewm_std_24》为系统生成或原始表保留字段。
+- actual_load_ewm_mean_168 | double | 可空=YES | 键=- | 字段《actual_load_ewm_mean_168》为系统生成或原始表保留字段。
+- actual_load_ewm_std_168 | double | 可空=YES | 键=- | 字段《actual_load_ewm_std_168》为系统生成或原始表保留字段。
+- temperature_ewm_mean_24 | double | 可空=YES | 键=- | 字段《temperature_ewm_mean_24》为系统生成或原始表保留字段。
+- temperature_ewm_std_24 | double | 可空=YES | 键=- | 字段《temperature_ewm_std_24》为系统生成或原始表保留字段。
+- temperature_ewm_mean_168 | double | 可空=YES | 键=- | 字段《temperature_ewm_mean_168》为系统生成或原始表保留字段。
+- temperature_ewm_std_168 | double | 可空=YES | 键=- | 字段《temperature_ewm_std_168》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：result_numeric_describe
+类别：预测结果历史表
+用途：存储结果文件《02_数值字段描述统计.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：22
+常用调用 SQL：
+SELECT * FROM `result_numeric_describe` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- Unnamed: 0 | text | 可空=YES | 键=- | 字段《Unnamed: 0》为系统生成或原始表保留字段。
+- count | bigint | 可空=YES | 键=- | 字段《count》为系统生成或原始表保留字段。
+- mean | double | 可空=YES | 键=- | 字段《mean》为系统生成或原始表保留字段。
+- std | double | 可空=YES | 键=- | 字段《std》为系统生成或原始表保留字段。
+- min | double | 可空=YES | 键=- | 字段《min》为系统生成或原始表保留字段。
+- 25% | double | 可空=YES | 键=- | 字段《25%》为系统生成或原始表保留字段。
+- 50% | double | 可空=YES | 键=- | 字段《50%》为系统生成或原始表保留字段。
+- 75% | double | 可空=YES | 键=- | 字段《75%》为系统生成或原始表保留字段。
+- max | double | 可空=YES | 键=- | 字段《max》为系统生成或原始表保留字段。
+- 偏度提示 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《偏度提示》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_peak_enhancement_summary
+类别：预测结果历史表
+用途：存储结果文件《09_高峰增强验证摘要.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：5
+常用调用 SQL：
+SELECT * FROM `result_peak_enhancement_summary` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- 项目 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《项目》，含义通常与列名一致。
+- 值 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《值》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_peak_spike_evaluation
+类别：预测结果历史表
+用途：存储结果文件《11_高峰尖刺专项评估.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：3
+常用调用 SQL：
+SELECT * FROM `result_peak_spike_evaluation` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- 模型 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《模型》，含义通常与列名一致。
+- 整体RMSE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《整体RMSE》，含义通常与列名一致。
+- 整体MAE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《整体MAE》，含义通常与列名一致。
+- 高峰时段RMSE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《高峰时段RMSE》，含义通常与列名一致。
+- 高峰时段MAE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《高峰时段MAE》，含义通常与列名一致。
+- 晨峰RMSE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《晨峰RMSE》，含义通常与列名一致。
+- 晨峰MAE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《晨峰MAE》，含义通常与列名一致。
+- 尖峰样本RMSE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《尖峰样本RMSE》，含义通常与列名一致。
+- 尖峰样本MAE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《尖峰样本MAE》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_peak_validation
+类别：预测结果历史表
+用途：存储结果文件《06_高峰专项模型验证结果.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：3
+常用调用 SQL：
+SELECT * FROM `result_peak_validation` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- 模型 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《模型》，含义通常与列名一致。
+- MAE | double | 可空=YES | 键=- | 字段《MAE》为系统生成或原始表保留字段。
+- RMSE | double | 可空=YES | 键=- | 字段《RMSE》为系统生成或原始表保留字段。
+- MAPE(%) | double | 可空=YES | 键=- | 字段《MAPE(%)》为系统生成或原始表保留字段。
+- R2 | double | 可空=YES | 键=- | 字段《R2》为系统生成或原始表保留字段。
+- 峰时段RMSE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《峰时段RMSE》，含义通常与列名一致。
+- 尖峰样本RMSE | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《尖峰样本RMSE》，含义通常与列名一致。
+- 综合评分(越低越好) | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《综合评分(越低越好)》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_spike_classifier_validation
+类别：预测结果历史表
+用途：存储结果文件《07_尖峰分类器验证结果.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：3
+常用调用 SQL：
+SELECT * FROM `result_spike_classifier_validation` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- 模型 | text | 可空=YES | 键=- | 该字段沿用结果表原始列名《模型》，含义通常与列名一致。
+- 正例平均概率 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《正例平均概率》，含义通常与列名一致。
+- 负例平均概率 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《负例平均概率》，含义通常与列名一致。
+- 区分度 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《区分度》，含义通常与列名一致。
+
+====================================================================================================
+表名：result_table_import_registry
+类别：预测结果历史表
+用途：存储每次结果表入库登记信息，对应文件名、目标表和记录数。
+当前记录数：21
+常用调用 SQL：
+SELECT * FROM `result_table_import_registry` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- target_table_name | text | 可空=YES | 键=- | 写入到数据库中的目标表名。
+- row_count | bigint | 可空=YES | 键=- | 写入记录数。
+- imported_at | text | 可空=YES | 键=- | 结果入库时间。
+
+====================================================================================================
+表名：result_test_predictions
+类别：预测结果历史表
+用途：存储结果文件《12_测试集预测结果.xlsx》的历史入库记录，按 run_id 追踪每次运行。
+当前记录数：719
+常用调用 SQL：
+SELECT * FROM `result_test_predictions` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `result_test_predictions` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- id | bigint | 可空=NO | 键=PRI | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=MUL | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=MUL | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- datetime | datetime | 可空=YES | 键=MUL | 小时级时间戳。
+- 真实值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《真实值》，含义通常与列名一致。
+- hour | bigint | 可空=YES | 键=- | 字段《hour》为系统生成或原始表保留字段。
+- 基线_前24小时同小时 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《基线_前24小时同小时》，含义通常与列名一致。
+- 基线_上周同一时刻 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《基线_上周同一时刻》，含义通常与列名一致。
+- 线性回归预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《线性回归预测值》，含义通常与列名一致。
+- 基础模型_线性回归预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《基础模型_线性回归预测值》，含义通常与列名一致。
+- 高峰专项模型_Peak_RandomForest预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《高峰专项模型_Peak_RandomForest预测值》，含义通常与列名一致。
+- 高峰增强融合预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《高峰增强融合预测值》，含义通常与列名一致。
+- 尖峰风险概率 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《尖峰风险概率》，含义通常与列名一致。
+- 融合权重 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《融合权重》，含义通常与列名一致。
+- 预测误差 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《预测误差》，含义通常与列名一致。
+- 绝对误差 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《绝对误差》，含义通常与列名一致。
+
+====================================================================================================
+表名：vw_latest_ai_input_summary
+类别：其它表
+用途：用于存储 vw_latest_ai_input_summary 相关数据。
+当前记录数：1
+常用调用 SQL：
+SELECT * FROM `vw_latest_ai_input_summary` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `vw_latest_ai_input_summary` ORDER BY generated_at DESC LIMIT 10;
+字段说明：
+- id | bigint | 可空=NO | 键=- | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=- | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- generated_at | text | 可空=YES | 键=- | 该条摘要或报告记录生成时间。
+- summary_signature | text | 可空=YES | 键=- | 基于本次摘要内容计算的签名，用于区分报告是否对应同一批结果。
+- forecast_mode | text | 可空=YES | 键=- | 未来24小时预测口径，例如正式前瞻版或演示版。
+- forecast_start | text | 可空=YES | 键=- | 未来24小时预测起始时刻。
+- forecast_end | text | 可空=YES | 键=- | 未来24小时预测结束时刻。
+- next_24h_avg_price | double | 可空=YES | 键=- | 未来24小时预测均价。
+- next_24h_max_price | double | 可空=YES | 键=- | 未来24小时预测最高价。
+- next_24h_max_hour | text | 可空=YES | 键=- | 未来24小时预测最高价对应时段。
+- next_24h_min_price | double | 可空=YES | 键=- | 未来24小时预测最低价。
+- next_24h_min_hour | text | 可空=YES | 键=- | 未来24小时预测最低价对应时段。
+- peak_valley_spread | double | 可空=YES | 键=- | 预测最高价与最低价之间的峰谷价差。
+- final_model | text | 可空=YES | 键=- | 本次结果对应的最终模型名称。
+- rmse | double | 可空=YES | 键=- | 误差指标 RMSE。
+- mae | double | 可空=YES | 键=- | 误差指标 MAE。
+- anomaly_count | bigint | 可空=YES | 键=- | 异常点数量。
+- anomaly_ratio_pct | double | 可空=YES | 键=- | 异常点占比百分比。
+- summary_json | text | 可空=YES | 键=- | 完整 AI 输入摘要 JSON。
+- created_at | text | 可空=YES | 键=- | 字段《created_at》为系统生成或原始表保留字段。
+
+====================================================================================================
+表名：vw_latest_ai_report
+类别：其它表
+用途：用于存储 vw_latest_ai_report 相关数据。
+当前记录数：1
+常用调用 SQL：
+SELECT * FROM `vw_latest_ai_report` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `vw_latest_ai_report` ORDER BY generated_at DESC LIMIT 10;
+字段说明：
+- id | bigint | 可空=NO | 键=- | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=- | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- generated_at | text | 可空=YES | 键=- | 该条摘要或报告记录生成时间。
+- summary_signature | text | 可空=YES | 键=- | 基于本次摘要内容计算的签名，用于区分报告是否对应同一批结果。
+- risk_level | text | 可空=YES | 键=- | 报告风险等级。
+- key_hours_json | text | 可空=YES | 键=- | 报告中提取的重点时段 JSON。
+- executive_summary | text | 可空=YES | 键=- | 执行摘要正文。
+- market_overview | text | 可空=YES | 键=- | 市场概览正文。
+- next_24h_trend | text | 可空=YES | 键=- | 未来24小时趋势正文。
+- peak_risk | text | 可空=YES | 键=- | 高峰风险正文。
+- operation_advice_json | text | 可空=YES | 键=- | 运营建议 JSON 数组。
+- management_summary | text | 可空=YES | 键=- | 管理层摘要正文。
+- alert_message | text | 可空=YES | 键=- | 告警摘要正文。
+- limitations | text | 可空=YES | 键=- | 局限说明正文。
+- generator_provider | text | 可空=YES | 键=- | 报告生成服务提供方。
+- generator_model | text | 可空=YES | 键=- | 报告生成模型名称。
+- generator_mode | text | 可空=YES | 键=- | 报告生成模式，例如 llm_dynamic、llm_hybrid_dynamic、fallback_dynamic。
+- word_report_path | text | 可空=YES | 键=- | Word 报告文件路径。
+- word_report_size_bytes | bigint | 可空=YES | 键=- | Word 报告文件大小。
+- full_report_text | text | 可空=YES | 键=- | 完整报告拼接文本，方便其它应用直接检索或调用。
+- report_json | text | 可空=YES | 键=- | 完整 AI 报告 JSON。
+
+====================================================================================================
+表名：vw_latest_forward_24h_formal
+类别：其它表
+用途：用于存储 vw_latest_forward_24h_formal 相关数据。
+当前记录数：24
+常用调用 SQL：
+SELECT * FROM `vw_latest_forward_24h_formal` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `vw_latest_forward_24h_formal` ORDER BY datetime DESC LIMIT 24;
+字段说明：
+- id | bigint | 可空=NO | 键=- | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=- | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- source_file_name | text | 可空=YES | 键=- | 对应的原始结果文件名。
+- db_imported_at | text | 可空=YES | 键=- | 字段《db_imported_at》为系统生成或原始表保留字段。
+- datetime | datetime | 可空=YES | 键=- | 小时级时间戳。
+- forecast_anchor_time | datetime | 可空=YES | 键=- | 字段《forecast_anchor_time》为系统生成或原始表保留字段。
+- forecast_evaluated_at | datetime | 可空=YES | 键=- | 负荷预测发布时间。
+- forecast_mode | text | 可空=YES | 键=- | 未来24小时预测口径，例如正式前瞻版或演示版。
+- forecast_load | bigint | 可空=YES | 键=- | 预测负荷。
+- forecast_load_source | text | 可空=YES | 键=- | 字段《forecast_load_source》为系统生成或原始表保留字段。
+- future_weather_source | text | 可空=YES | 键=- | 字段《future_weather_source》为系统生成或原始表保留字段。
+- actual_load_proxy | double | 可空=YES | 键=- | 字段《actual_load_proxy》为系统生成或原始表保留字段。
+- actual_load_proxy_source | text | 可空=YES | 键=- | 字段《actual_load_proxy_source》为系统生成或原始表保留字段。
+- rt_spread_proxy | double | 可空=YES | 键=- | 字段《rt_spread_proxy》为系统生成或原始表保留字段。
+- rt_spread_proxy_source | text | 可空=YES | 键=- | 字段《rt_spread_proxy_source》为系统生成或原始表保留字段。
+- 基础模型预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《基础模型预测值》，含义通常与列名一致。
+- 高峰专项模型预测值 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《高峰专项模型预测值》，含义通常与列名一致。
+- 尖峰风险概率 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《尖峰风险概率》，含义通常与列名一致。
+- 融合权重 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《融合权重》，含义通常与列名一致。
+- 预测的未来24小时日前电价 | double | 可空=YES | 键=- | 该字段沿用结果表原始列名《预测的未来24小时日前电价》，含义通常与列名一致。
+- 缺失特征填补数量 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《缺失特征填补数量》，含义通常与列名一致。
+- 剩余缺失特征数量 | bigint | 可空=YES | 键=- | 该字段沿用结果表原始列名《剩余缺失特征数量》，含义通常与列名一致。
+
+====================================================================================================
+表名：vw_latest_pipeline_events
+类别：其它表
+用途：用于存储 vw_latest_pipeline_events 相关数据。
+当前记录数：2
+常用调用 SQL：
+SELECT * FROM `vw_latest_pipeline_events` WHERE run_id = '20260330_185124' LIMIT 100;
+SELECT * FROM `vw_latest_pipeline_events` WHERE run_id = '20260330_185124' ORDER BY event_time;
+字段说明：
+- id | bigint | 可空=NO | 键=- | 字段《id》为系统生成或原始表保留字段。
+- run_id | text | 可空=YES | 键=- | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_mode | text | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- run_started_at | text | 可空=YES | 键=- | 本次总控开始时间。
+- stage_name | text | 可空=YES | 键=- | 流程步骤名称。
+- status | text | 可空=YES | 键=- | 步骤状态。
+- message | text | 可空=YES | 键=- | 步骤说明或错误信息。
+- event_time | text | 可空=YES | 键=- | 步骤事件时间。
+
+====================================================================================================
+表名：vw_latest_run_overview
+类别：其它表
+用途：用于存储 vw_latest_run_overview 相关数据。
+当前记录数：1
+常用调用 SQL：
+SELECT * FROM `vw_latest_run_overview` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- run_id | mediumtext | 可空=YES | 键=- | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_started_at | mediumtext | 可空=YES | 键=- | 本次总控开始时间。
+- run_mode | mediumtext | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- last_event_time | mediumtext | 可空=YES | 键=- | 字段《last_event_time》为系统生成或原始表保留字段。
+- forecast_mode | text | 可空=YES | 键=- | 未来24小时预测口径，例如正式前瞻版或演示版。
+- forecast_start | text | 可空=YES | 键=- | 未来24小时预测起始时刻。
+- forecast_end | text | 可空=YES | 键=- | 未来24小时预测结束时刻。
+- next_24h_avg_price | double | 可空=YES | 键=- | 未来24小时预测均价。
+- next_24h_max_price | double | 可空=YES | 键=- | 未来24小时预测最高价。
+- next_24h_max_hour | text | 可空=YES | 键=- | 未来24小时预测最高价对应时段。
+- next_24h_min_price | double | 可空=YES | 键=- | 未来24小时预测最低价。
+- next_24h_min_hour | text | 可空=YES | 键=- | 未来24小时预测最低价对应时段。
+- peak_valley_spread | double | 可空=YES | 键=- | 预测最高价与最低价之间的峰谷价差。
+- final_model | text | 可空=YES | 键=- | 本次结果对应的最终模型名称。
+- rmse | double | 可空=YES | 键=- | 误差指标 RMSE。
+- mae | double | 可空=YES | 键=- | 误差指标 MAE。
+- anomaly_count | bigint | 可空=YES | 键=- | 异常点数量。
+- anomaly_ratio_pct | double | 可空=YES | 键=- | 异常点占比百分比。
+- report_generated_at | text | 可空=YES | 键=- | 字段《report_generated_at》为系统生成或原始表保留字段。
+- risk_level | text | 可空=YES | 键=- | 报告风险等级。
+- generator_provider | text | 可空=YES | 键=- | 报告生成服务提供方。
+- generator_model | text | 可空=YES | 键=- | 报告生成模型名称。
+- generator_mode | text | 可空=YES | 键=- | 报告生成模式，例如 llm_dynamic、llm_hybrid_dynamic、fallback_dynamic。
+- word_report_path | text | 可空=YES | 键=- | Word 报告文件路径。
+- output_folder | text | 可空=YES | 键=- | 本次归档输出总目录。
+
+====================================================================================================
+表名：vw_run_catalog
+类别：其它表
+用途：用于存储 vw_run_catalog 相关数据。
+当前记录数：28
+常用调用 SQL：
+SELECT * FROM `vw_run_catalog` WHERE run_id = '20260330_185124' LIMIT 100;
+字段说明：
+- run_id | mediumtext | 可空=YES | 键=- | 一次完整运行的唯一标识，用于串联所有结果表与 AI 报告。
+- run_started_at | mediumtext | 可空=YES | 键=- | 本次总控开始时间。
+- run_mode | mediumtext | 可空=YES | 键=- | 本次运行模式，例如 full、refresh_data、skip_prediction、prediction_report_only。
+- last_event_time | mediumtext | 可空=YES | 键=- | 字段《last_event_time》为系统生成或原始表保留字段。
+- ai_summary_created_at | mediumtext | 可空=YES | 键=- | 字段《ai_summary_created_at》为系统生成或原始表保留字段。
+- ai_report_generated_at | mediumtext | 可空=YES | 键=- | 字段《ai_report_generated_at》为系统生成或原始表保留字段。
+- output_folder | mediumtext | 可空=YES | 键=- | 本次归档输出总目录。

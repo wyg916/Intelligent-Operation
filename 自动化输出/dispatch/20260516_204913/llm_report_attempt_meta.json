@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "retry_count": 0,
+  "raw_response": "",
+  "parse_error": "",
+  "schema_error": "",
+  "error": "LLM_DISABLE=1，跳过大模型调用并使用模板回退。",
+  "recorded_at": "2026-05-16 20:49:13"
+}

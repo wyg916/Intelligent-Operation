@@ -1,0 +1,4 @@
+[2026-05-16 20:34:48] 数据库连接失败：未配置 DB_PASSWORD。请在项目根目录 .env 或系统环境变量中设置数据库密码。
+[2026-05-16 20:34:48] 数据库不可用，已切换为本地文件模式。
+[2026-05-16 20:34:48] 数据库未启用，跳过真实值回填。
+[2026-05-16 20:34:48] 模型运维检查结果：{'actuals': {'scanned': 0, 'matched': 0, 'updated': 0, 'skipped_reason': 'database_disabled'}, 'health': {'status': 'database_disabled', 'reason': '数据库未启用，无法评估模型误差漂移。', 'should_retrain': False, 'metrics': {}}, 'retrain_job_id': None}

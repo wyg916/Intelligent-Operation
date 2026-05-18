@@ -1,0 +1,12 @@
+[2026-05-18 13:51:38] 数据库连接成功：test / dianli-yuce
+[2026-05-18 13:51:38] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:51:38] 跳过已执行迁移：001_create_model_registry.sql
+[2026-05-18 13:51:38] 跳过已执行迁移：002_create_prediction_tracking.sql
+[2026-05-18 13:51:38] 跳过已执行迁移：003_create_model_evaluation_runs.sql
+[2026-05-18 13:51:38] 跳过已执行迁移：004_create_monitoring_metrics.sql
+[2026-05-18 13:51:38] 跳过已执行迁移：005_create_model_ops_tables.sql
+[2026-05-18 13:51:38] 跳过已执行迁移：006_create_report_approval.sql
+[2026-05-18 13:51:38] 跳过已执行迁移：007_create_ai_report_review_runs.sql
+[2026-05-18 13:51:38] 跳过已执行迁移：008_create_model_learning_memory.sql
+[2026-05-18 13:51:38] 模型对比结果：keep_candidate，候选模型未达到自动上线阈值，保留为 candidate。
+[2026-05-18 13:51:38] 模型对比完成：ComparisonDecision(decision='keep_candidate', reason='候选模型未达到自动上线阈值，保留为 candidate。', promote=False, candidate_model_version='model_20260518_020511', active_model_version='model_20260517_211832')

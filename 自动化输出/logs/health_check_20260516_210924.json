@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-05-16 21:09:24",
+  "python": "3.11.0rc2 (main, Sep 11 2022, 20:22:52) [MSC v.1933 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "database": {
+    "ok": true,
+    "message": "数据库未启用：当前将使用本地文件模式运行。"
+  },
+  "dependencies": [
+    {
+      "name": "pandas",
+      "ok": true,
+      "message": "ok"
+    },
+    {
+      "name": "numpy",
+      "ok": true,
+      "message": "ok"
+    },
+    {
+      "name": "matplotlib",
+      "ok": true,
+      "message": "ok"
+    },
+    {
+      "name": "sklearn",
+      "ok": true,
+      "message": "ok"
+    },
+    {
+      "name": "requests",
+      "ok": true,
+      "message": "ok"
+    },
+    {
+      "name": "yaml",
+      "ok": true,
+      "message": "ok"
+    },
+    {
+      "name": "sqlalchemy",
+      "ok": true,
+      "message": "ok"
+    },
+    {
+      "name": "pymysql",
+      "ok": true,
+      "message": "ok"
+    },
+    {
+      "name": "docx",
+      "ok": true,
+      "message": "ok"
+    },
+    {
+      "name": "openpyxl",
+      "ok": true,
+      "message": "ok"
+    },
+    {
+      "name": "joblib",
+      "ok": true,
+      "message": "ok"
+    },
+    {
+      "name": "jsonschema",
+      "ok": true,
+      "message": "ok"
+    }
+  ],
+  "files": [
+    {
+      "path": "E:\\智能运营分析项目\\高峰尖刺增强版_电力市场电价预测与智能分析系统_v4_fix1.py",
+      "exists": true,
+      "size": 88134
+    },
+    {
+      "path": "E:\\智能运营分析项目\\output\\master_table.xlsx",
+      "exists": true,
+      "size": 3211738
+    },
+    {
+      "path": "E:\\智能运营分析项目\\output\\forecast_load_selected.xlsx",
+      "exists": true,
+      "size": 526868
+    },
+    {
+      "path": "E:\\智能运营分析项目\\结果-3\\结果表\\18_未来24小时预测结果_正式版.xlsx",
+      "exists": true,
+      "size": 8843
+    },
+    {
+      "path": "run_daily_pipeline.bat",
+      "exists": true,
+      "size": 904
+    },
+    {
+      "path": "run_daily_pipeline_refresh_data.bat",
+      "exists": true,
+      "size": 928
+    },
+    {
+      "path": "run_daily_pipeline_skip_prediction.bat",
+      "exists": true,
+      "size": 913
+    },
+    {
+      "path": "启动智能运营分析GUI.bat",
+      "exists": true,
+      "size": 837
+    },
+    {
+      "path": "create_windows_task.bat",
+      "exists": true,
+      "size": 649
+    }
+  ],
+  "paths": {
+    "root_dir": "E:\\智能运营分析项目",
+    "data_dir": "E:\\智能运营分析项目\\output",
+    "result_table_dir": "E:\\智能运营分析项目\\结果-3\\结果表",
+    "log_dir": "E:\\智能运营分析项目\\自动化输出\\logs"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "archive_path": "E:\\智能运营分析项目\\自动化输出\\dispatch\\20260329_185111",
+  "copied_files": [
+    "ai_input_summary.json",
+    "ai_input_summary.md",
+    "ai_report_structured.json",
+    "alert_message.txt",
+    "daily_report.md",
+    "daily_report.txt",
+    "local_model_inventory.json",
+    "management_summary.txt"
+  ],
+  "webhook_results": []
+}

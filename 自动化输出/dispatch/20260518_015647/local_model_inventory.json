@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-05-18 01:52:55",
+  "host": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.0rc2",
+    "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+    "memory_gb": 15.92,
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce GTX 1660 Ti",
+      "memory_total_mb": 6144,
+      "driver_version": "581.15"
+    },
+    "disk_free_gb": 39.08
+  },
+  "local_services": {
+    "ollama_installed": true,
+    "lmstudio_installed": false
+  },
+  "ollama_models": [
+    {
+      "name": "qwen3:4b",
+      "id": "359d7dd4bcda",
+      "size": "2.5",
+      "source": "ollama"
+    },
+    {
+      "name": "qwen2.5:0.5b",
+      "id": "a8b0c5157701",
+      "size": "397",
+      "source": "ollama"
+    }
+  ],
+  "huggingface_cached_models": [],
+  "recommendation": {
+    "recommended_default_model": "qwen3:4b",
+    "optional_upgrade_model": "qwen3:8b",
+    "not_recommended_default_models": [
+      "qwen3:14b",
+      "qwen3:30b"
+    ],
+    "reason": "6GB 显存和 16GB 内存更适合 qwen3:4b 常驻；8b 仅建议在你接受更慢推理速度时升级。"
+  }
+}

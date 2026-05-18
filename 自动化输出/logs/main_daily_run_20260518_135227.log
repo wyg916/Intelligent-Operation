@@ -1,0 +1,56 @@
+[2026-05-18 13:52:27] 总控日志：E:\智能运营分析项目\自动化输出\logs\main_daily_run_20260518_135227.log
+[2026-05-18 13:52:27] 本次运行 ID：20260518_135227
+[2026-05-18 13:52:27] 本次运行模式：refresh_fast_forecast
+[2026-05-18 13:52:27] 数据库连接成功：test / dianli-yuce
+[2026-05-18 13:52:28] 开始执行：00_local_model_inventory.py
+[2026-05-18 13:52:30] 执行完成：00_local_model_inventory.py，耗时：00:00:02
+[2026-05-18 13:52:30] 开始执行：fetch_power_market_data.py
+[2026-05-18 13:52:30] 通过 data_service 调用数据刷新流程。
+[2026-05-18 13:55:37] 执行完成：fetch_power_market_data.py，耗时：00:03:08
+[2026-05-18 13:55:38] 开始执行：01_run_prediction.py
+[2026-05-18 13:55:38] 通过 prediction_service 导出预测输入数据。
+[2026-05-18 13:55:38] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:55:53] 已从数据库导出预测输入文件：master_table.xlsx，记录数：17440
+[2026-05-18 13:55:58] 已从数据库导出预测输入文件：forecast_load_selected.xlsx，记录数：17512
+[2026-05-18 13:55:58] 启用快速预测模式：加载 Active 模型，不重新训练。
+[2026-05-18 13:56:02] 加载 Active 模型快速推理：model_20260517_211832
+[2026-05-18 13:56:30] SUCCESS: Active 模型快速预测完成，输出 24 条：E:\智能运营分析项目\结果-3\结果表\18_未来24小时预测结果_正式版.xlsx
+[2026-05-18 13:56:30] Active 模型快速预测完成，耗时：00:00:32。
+[2026-05-18 13:56:30] 同步快速预测结果数据表到数据库。
+[2026-05-18 13:56:30] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:56:30] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:56:30] 已写入数据表：result_forward_24h_formal，记录数：24，写入方式：append
+[2026-05-18 13:56:30] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:56:31] 已写入数据表：result_forward_24h_formal_features，记录数：24，写入方式：append
+[2026-05-18 13:56:31] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:56:31] 已写入数据表：result_business_summary，记录数：22，写入方式：append
+[2026-05-18 13:56:31] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:56:31] 已写入数据表：result_table_import_registry，记录数：3，写入方式：append
+[2026-05-18 13:56:31] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:56:31] 已创建或更新视图：vw_latest_ai_report
+[2026-05-18 13:56:31] 已创建或更新视图：vw_latest_ai_input_summary
+[2026-05-18 13:56:31] 已创建或更新视图：vw_latest_forward_24h_formal
+[2026-05-18 13:56:31] 已创建或更新视图：vw_latest_pipeline_events
+[2026-05-18 13:56:31] 已创建或更新视图：vw_run_catalog
+[2026-05-18 13:56:31] 已创建或更新视图：vw_latest_run_overview
+[2026-05-18 13:56:31] 数据库已就绪：test / dianli-yuce
+[2026-05-18 13:56:31] 跳过已执行迁移：001_create_model_registry.sql
+[2026-05-18 13:56:31] 跳过已执行迁移：002_create_prediction_tracking.sql
+[2026-05-18 13:56:31] 跳过已执行迁移：003_create_model_evaluation_runs.sql
+[2026-05-18 13:56:31] 跳过已执行迁移：004_create_monitoring_metrics.sql
+[2026-05-18 13:56:31] 跳过已执行迁移：005_create_model_ops_tables.sql
+[2026-05-18 13:56:31] 跳过已执行迁移：006_create_report_approval.sql
+[2026-05-18 13:56:31] 跳过已执行迁移：007_create_ai_report_review_runs.sql
+[2026-05-18 13:56:31] 跳过已执行迁移：008_create_model_learning_memory.sql
+[2026-05-18 13:56:31] prediction_tracking 已写入 24 条记录。
+[2026-05-18 13:56:31] 执行完成：01_run_prediction.py，耗时：00:00:54
+[2026-05-18 13:56:31] 开始执行：02_build_ai_summary.py
+[2026-05-18 13:56:31] 通过 report_service 构造 AI 输入摘要。
+[2026-05-18 13:56:40] 执行完成：02_build_ai_summary.py，耗时：00:00:09
+[2026-05-18 13:56:40] 开始执行：03_llm_generate_report.py
+[2026-05-18 13:56:40] 通过 report_service 生成 LLM 报告。
+[2026-05-18 13:57:34] 执行完成：03_llm_generate_report.py，耗时：00:00:54
+[2026-05-18 13:57:35] 开始执行：04_dispatch_report.py
+[2026-05-18 13:57:35] 通过 dispatch_service 执行结果归档派发。
+[2026-05-18 13:57:36] 执行完成：04_dispatch_report.py，耗时：00:00:01
+[2026-05-18 13:57:36] 本次自动化任务全部完成，总耗时：00:05:08。

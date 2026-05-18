@@ -1,0 +1,12 @@
+[2026-03-29 18:08:35] 总控日志：E:\智能运营分析项目\自动化输出\logs\main_daily_run_20260329_180835.log
+[2026-03-29 18:08:35] 开始执行：00_local_model_inventory.py
+[2026-03-29 18:08:38] 执行完成：00_local_model_inventory.py
+[2026-03-29 18:08:38] 开始执行：01_run_prediction.py
+[2026-03-29 18:50:23] 执行完成：01_run_prediction.py
+[2026-03-29 18:50:23] 开始执行：02_build_ai_summary.py
+[2026-03-29 18:50:36] 执行完成：02_build_ai_summary.py
+[2026-03-29 18:50:36] 开始执行：03_llm_generate_report.py
+[2026-03-29 18:51:10] 执行完成：03_llm_generate_report.py
+[2026-03-29 18:51:10] 开始执行：04_dispatch_report.py
+[2026-03-29 18:51:12] 执行完成：04_dispatch_report.py
+[2026-03-29 18:51:12] 本次自动化任务全部完成。
