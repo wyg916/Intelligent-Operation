@@ -135,7 +135,7 @@ AI 报告中心用于查看历史报告、报告预览、可信检查结果和�
 |---|---|
 | 开发语言 | Python |
 | 数据处理 | pandas、numpy、openpyxl |
-| 机器学习 | scikit-learn、joblib，可扩展 XGBoost、LightGBM |
+| 机器学习 | scikit-learn、joblib、XGBoost、LightGBM ，可扩展 LSTM、GRU、Transformer等 |
 | 可视化 | matplotlib |
 | 数据库 | MySQL、SQLAlchemy、pymysql |
 | AI 报告 | 本地大模型服务 / OpenAI-compatible 接口，可按环境配置 |
